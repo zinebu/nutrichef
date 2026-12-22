@@ -20,16 +20,16 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           ref={ref}
           id={inputId}
           className={cn(
-            "w-full h-11 px-4 rounded-xl bg-surface border border-border",
+            "w-full h-11 px-4 rounded-2xl bg-surface border border-border",
             "text-foreground placeholder:text-muted/60",
             "focus:outline-none focus:ring-2 focus:ring-accent/50 focus:border-accent",
             "transition-all",
-            error && "border-red-500/50",
+            error && "border-accent/60",
             className
           )}
           {...props}
         />
-        {error && <p className="text-xs text-red-400">{error}</p>}
+        {error && <p className="text-xs text-accent">{error}</p>}
       </div>
     );
   }

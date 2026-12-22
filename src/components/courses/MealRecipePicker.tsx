@@ -75,7 +75,7 @@ export function MealRecipePicker({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full active:bg-surface"
+            className="p-2 min-h-11 min-w-11 rounded-full active:bg-surface"
             aria-label="Fermer"
           >
             <X className="w-5 h-5" />
@@ -84,7 +84,7 @@ export function MealRecipePicker({
 
         <div className="px-4 pt-3 space-y-3">
           {preferLight && (
-            <div className="flex items-start gap-2 p-3 rounded-2xl bg-accent/10 text-sm">
+            <div className="flex items-start gap-2 p-3 rounded-2xl bg-accent-soft text-sm">
               <Flame className="w-4 h-4 text-accent shrink-0 mt-0.5" />
               <p className="leading-snug">
                 Déjà {Math.round(dayCaloriesSoFar)} kcal aujourd&apos;hui. Il te reste environ{" "}
@@ -122,7 +122,7 @@ export function MealRecipePicker({
                       onClose();
                     }}
                     className={cn(
-                      "text-left rounded-2xl overflow-hidden border-2 transition-all tap-scale bg-surface",
+                      "text-left rounded-3xl overflow-hidden border-2 transition-all tap-scale bg-surface shadow-rose-soft",
                       isSelected ? "border-accent shadow-md shadow-accent/20" : "border-border"
                     )}
                   >
@@ -164,7 +164,7 @@ export function MealRecipePicker({
                 onSetDefaultBreakfast(defaultBreakfastId === selectedId ? null : selectedId);
                 onClose();
               }}
-              className="w-full py-3 text-sm rounded-xl bg-surface border border-border flex items-center justify-center gap-2"
+              className="w-full min-h-11 py-3 text-sm rounded-full bg-surface border border-border flex items-center justify-center gap-2"
             >
               <Star
                 className={cn(
@@ -185,7 +185,7 @@ export function MealRecipePicker({
                 onSelect(null);
                 onClose();
               }}
-              className="w-full py-3 text-sm text-muted border border-dashed border-border rounded-xl"
+              className="w-full min-h-11 py-3 text-sm text-muted border border-border rounded-full"
             >
               Retirer ce repas
             </button>

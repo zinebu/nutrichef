@@ -76,18 +76,18 @@ export default function RecipeDetailPage() {
           <div className="flex items-center">
             <Link
               href={`/recettes/${recipe.id}/modifier`}
-              className="p-2 rounded-xl hover:bg-surface-elevated"
+              className="p-2 min-h-11 min-w-11 rounded-full hover:bg-surface-elevated"
               aria-label="Modifier la recette"
             >
               <Pencil className="w-5 h-5" />
             </Link>
             <button
               onClick={() => toggleFavorite(recipe.id)}
-              className="p-2 rounded-xl hover:bg-surface-elevated"
+              className="p-2 min-h-11 min-w-11 rounded-full hover:bg-surface-elevated"
               aria-label="Favori"
             >
               <Heart
-                className={`w-6 h-6 ${recipe.is_favorite ? "fill-red-500 text-red-500" : ""}`}
+                className={`w-6 h-6 ${recipe.is_favorite ? "fill-accent text-accent" : ""}`}
               />
             </button>
           </div>
@@ -95,7 +95,7 @@ export default function RecipeDetailPage() {
       />
 
       <main className="px-4 py-4 space-y-4 pb-8">
-        <div className="relative aspect-video rounded-3xl overflow-hidden bg-surface-elevated">
+        <div className="relative aspect-video rounded-3xl overflow-hidden bg-surface shadow-rose">
           {recipe.photo_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={recipe.photo_url} alt={recipe.name} className="w-full h-full object-cover" />
@@ -126,7 +126,7 @@ export default function RecipeDetailPage() {
         <div className="flex gap-4 text-sm text-muted">
           {recipe.calories_per_serving && (
             <span className="flex items-center gap-1">
-              <Flame className="w-4 h-4 text-orange-400" />
+              <Flame className="w-4 h-4 text-coral" />
               {Math.round(recipe.calories_per_serving)} kcal/portion
             </span>
           )}
@@ -140,7 +140,7 @@ export default function RecipeDetailPage() {
 
         {recipe.description && (
           <Card>
-            <p className="text-sm leading-relaxed">{recipe.description}</p>
+            <p className="text-sm leading-relaxed whitespace-pre-line">{recipe.description}</p>
           </Card>
         )}
 

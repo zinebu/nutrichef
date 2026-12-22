@@ -15,7 +15,7 @@ export function Badge({ children, className, onClick, active }: BadgeProps) {
       className={cn(
         "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium transition-all",
         active && "ring-2 ring-accent ring-offset-1 ring-offset-background",
-        onClick && "cursor-pointer active:scale-95",
+        onClick && "min-h-11 cursor-pointer active:scale-95",
         className
       )}
     >

@@ -9,9 +9,9 @@ interface NutritionPanelProps {
 }
 
 const CONFIDENCE_STYLES: Record<string, string> = {
-  bonne: "bg-green-500/15 text-green-600",
-  moyenne: "bg-amber-500/15 text-amber-600",
-  faible: "bg-red-500/15 text-red-500",
+  bonne: "bg-sage/25 text-foreground",
+  moyenne: "bg-accent-soft text-foreground",
+  faible: "bg-accent-soft text-accent",
 };
 
 export function NutritionPanel({ nutrition }: NutritionPanelProps) {
@@ -55,7 +55,7 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
           <div
             key={macro.label}
             className={`rounded-2xl p-3 ${
-              macro.highlight ? "bg-accent/10 col-span-2" : "bg-surface"
+              macro.highlight ? "bg-accent-soft col-span-2" : "bg-surface"
             }`}
           >
             <p className="text-xs text-muted">{macro.label}</p>
@@ -67,14 +67,14 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
       </div>
 
       {nutrition.tips && (
-        <div className="rounded-xl bg-accent/10 p-3 border border-accent/20">
+        <div className="rounded-2xl bg-accent-soft p-3 border border-accent/20">
           <p className="text-xs text-accent font-medium mb-1">Conseil</p>
           <p className="text-sm">{nutrition.tips}</p>
         </div>
       )}
 
       {nutrition.missingInfo && nutrition.missingInfo.length > 0 && (
-        <div className="rounded-xl bg-surface p-3 border border-border">
+        <div className="rounded-2xl bg-surface p-3 border border-border">
           <p className="text-xs font-medium mb-1.5">
             Pour une estimation plus juste, précise :
           </p>

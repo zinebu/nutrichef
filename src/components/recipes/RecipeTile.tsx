@@ -30,7 +30,7 @@ export const RecipeTile = memo(function RecipeTile({
     >
       <div
         className={cn(
-          "relative overflow-hidden rounded-3xl bg-accent/10 shadow-sm",
+          "relative overflow-hidden rounded-3xl bg-accent-soft shadow-rose",
           featured ? "aspect-[16/10]" : "aspect-[3/4]"
         )}
       >
@@ -71,7 +71,7 @@ export const RecipeTile = memo(function RecipeTile({
             onToggleFavorite?.(recipe.id);
             e.currentTarget.classList.add("animate-pop");
           }}
-          className="absolute top-2 right-2 p-2 rounded-full bg-black/25 backdrop-blur-sm"
+          className="absolute top-2 right-2 p-2 min-h-11 min-w-11 rounded-full bg-black/25 backdrop-blur-sm flex items-center justify-center"
           aria-label="Favori"
         >
           <Heart
@@ -83,7 +83,7 @@ export const RecipeTile = memo(function RecipeTile({
         </button>
 
         <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
-          <p className="text-[10px] uppercase tracking-widest opacity-80">
+          <p className="text-xs uppercase tracking-widest opacity-90">
             {categoryLabel}
           </p>
           <h3
@@ -94,7 +94,7 @@ export const RecipeTile = memo(function RecipeTile({
           >
             {recipe.name}
           </h3>
-          <div className="flex items-center gap-2.5 mt-1 text-[11px] opacity-90">
+          <div className="flex items-center gap-2.5 mt-1 text-xs opacity-95">
             {recipe.calories_per_serving != null && (
               <span className="flex items-center gap-1">
                 <Flame className="w-3 h-3" />

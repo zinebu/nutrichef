@@ -163,6 +163,23 @@ export interface RecipeFilters {
   favoritesOnly: boolean;
 }
 
+/** Recette rangée par l'IA à partir d'une explication libre */
+export interface OrganizedRecipe {
+  name: string;
+  description: string;
+  category: RecipeCategory;
+  tags: RecipeTag[];
+  cookingType: CookingType;
+  prepTimeMinutes: number;
+  servings: number;
+  ingredients: Ingredient[];
+  cookingFatType: string | null;
+  cookingFatQuantity: number | null;
+  cookingFatUnit: string | null;
+  totalCookedWeightG: number | null;
+  extras: string;
+}
+
 export interface CreateRecipeInput {
   name: string;
   description?: string;

@@ -24,7 +24,7 @@ export function RecipeThumb({
   return (
     <div
       className={cn(
-        "relative rounded-xl overflow-hidden bg-accent/10 shrink-0",
+        "relative rounded-2xl overflow-hidden bg-accent-soft shrink-0",
         SIZES[size],
         className
       )}

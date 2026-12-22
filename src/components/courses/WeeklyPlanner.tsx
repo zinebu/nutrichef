@@ -41,7 +41,7 @@ export function WeeklyPlanner({ onGenerateList }: { onGenerateList: () => void }
               type="button"
               onClick={() => setSelectedDay(day)}
               className={cn(
-                "tap-scale shrink-0 w-14 py-2 rounded-2xl border flex flex-col items-center gap-1.5 transition-colors",
+                "tap-scale shrink-0 w-14 min-h-11 py-2 rounded-2xl border flex flex-col items-center gap-1.5 transition-colors",
                 isSelected
                   ? "bg-accent border-accent text-white shadow-md shadow-accent/25"
                   : "bg-surface border-border"
@@ -67,7 +67,7 @@ export function WeeklyPlanner({ onGenerateList }: { onGenerateList: () => void }
               </span>
               <span
                 className={cn(
-                  "text-[9px] uppercase tracking-wide",
+                  "text-xs uppercase tracking-wide",
                   isToday ? (isSelected ? "text-white/90" : "text-accent") : "opacity-0"
                 )}
               >
@@ -167,7 +167,7 @@ export function ShoppingListView({
             {catItems.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-2 p-2 rounded-xl hover:bg-surface-elevated/50"
+                className="flex items-center gap-2 p-2 rounded-2xl hover:bg-surface-elevated/50"
               >
                 <input
                   type="checkbox"
@@ -190,7 +190,7 @@ export function ShoppingListView({
                 </span>
                 <button
                   onClick={() => onRemove(item.id)}
-                  className="text-red-400 text-xs px-2 py-1"
+                  className="min-h-11 min-w-11 rounded-full text-accent text-xs px-2 py-1"
                 >
                   ✕
                 </button>

@@ -82,7 +82,7 @@ export function IngredientInput({ ingredients, onChange }: IngredientInputProps)
         return (
           <div
             key={index}
-            className="space-y-2 p-3 rounded-2xl bg-surface border border-border/60"
+            className="space-y-2 p-3 rounded-3xl bg-surface border border-border shadow-rose-soft"
           >
             <div className="flex gap-2 items-start">
               <Input
@@ -115,7 +115,7 @@ export function IngredientInput({ ingredients, onChange }: IngredientInputProps)
               <button
                 type="button"
                 onClick={() => removeIngredient(index)}
-                className="p-3 rounded-xl hover:bg-red-500/10 text-red-400 transition-colors"
+                className="p-3 min-h-11 min-w-11 rounded-full hover:bg-accent-soft text-accent transition-colors"
                 aria-label="Supprimer"
               >
                 <Trash2 className="w-4 h-4" />
@@ -126,7 +126,7 @@ export function IngredientInput({ ingredients, onChange }: IngredientInputProps)
               value={ing.note ?? ""}
               onChange={(e) => updateIngredient(index, "note", e.target.value)}
               placeholder="Type ou marque (ex : emmental 28%, lait demi-écrémé)"
-              className="w-full px-3 py-2 rounded-xl bg-surface-elevated border border-border/40 text-xs focus:outline-none focus:ring-2 focus:ring-accent/40"
+              className="w-full min-h-11 px-3 py-2 rounded-2xl bg-surface-elevated border border-border/40 text-xs focus:outline-none focus:ring-2 focus:ring-accent/40"
             />
 
             {equivalence && <p className="text-xs text-accent px-1">{equivalence}</p>}

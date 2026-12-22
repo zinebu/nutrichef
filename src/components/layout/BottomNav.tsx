@@ -16,8 +16,8 @@ export function BottomNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-background/95 backdrop-blur-md border-t border-border pb-safe">
-      <div className="mx-auto max-w-lg flex items-center justify-around h-14">
+    <nav className="fixed bottom-3 left-3 right-3 z-50 rounded-full border border-white/70 bg-white/80 shadow-rose backdrop-blur-xl pb-safe dark:border-border dark:bg-surface/85">
+      <div className="mx-auto max-w-lg flex items-center justify-around h-16 px-1">
         {navItems.map(({ href, label, icon: Icon }) => {
           const isActive =
             href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -26,18 +26,15 @@ export function BottomNav() {
               key={href}
               href={href}
               className={cn(
-                "relative flex flex-col items-center gap-0.5 flex-1 py-2 transition-colors duration-200",
-                isActive ? "text-accent" : "text-muted active:text-foreground"
+                "relative flex min-h-11 flex-col items-center justify-center gap-0.5 flex-1 rounded-full py-1.5 transition-colors duration-200",
+                isActive ? "bg-contrast-surface text-contrast-text" : "text-muted active:text-foreground"
               )}
             >
-              {isActive && (
-                <span className="absolute -top-px left-1/2 -translate-x-1/2 w-8 h-0.5 bg-accent rounded-full animate-[slide-tab_0.25s_ease-out]" />
-              )}
               <Icon
                 className={cn("w-5 h-5 transition-transform duration-200", isActive && "scale-110")}
                 strokeWidth={isActive ? 2.5 : 2}
               />
-              <span className="text-[10px]">{label}</span>
+              <span className="text-xs">{label}</span>
             </Link>
           );
         })}

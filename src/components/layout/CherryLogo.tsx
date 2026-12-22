@@ -21,13 +21,18 @@ export function CherryLogo({ size = "md", className, animate = false }: CherryLo
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-2 leading-none text-accent",
+        "inline-flex items-center gap-2 leading-none text-foreground",
         animate && "animate-logo-in",
         className
       )}
     >
       <CherryIcon size={s.icon} />
-      <span className={cn(s.text, "font-handwritten tracking-tight")}>{APP_NAME}</span>
+      <span
+        aria-label={APP_NAME}
+        className={cn(s.text, "font-sans font-bold tracking-tight")}
+      >
+        rub<span aria-hidden className="wordmark-i">ı</span>e
+      </span>
     </div>
   );
 }

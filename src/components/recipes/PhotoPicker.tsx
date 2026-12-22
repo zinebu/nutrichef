@@ -33,7 +33,7 @@ export function PhotoPicker({ preview, onChange }: PhotoPickerProps) {
 
   return (
     <div className="space-y-3">
-      <div className="relative aspect-video rounded-xl overflow-hidden bg-surface border-2 border-dashed border-border">
+      <div className="relative aspect-video rounded-3xl overflow-hidden bg-surface border border-border">
         {preview ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={preview} alt="Aperçu" className="w-full h-full object-cover" />
@@ -59,7 +59,7 @@ export function PhotoPicker({ preview, onChange }: PhotoPickerProps) {
           type="button"
           disabled={compressing}
           onClick={() => galleryRef.current?.click()}
-          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-surface border border-border text-sm font-medium active:bg-surface-elevated transition-colors disabled:opacity-50"
+          className="flex-1 flex min-h-11 items-center justify-center gap-2 py-3 rounded-full bg-surface border border-border text-sm font-medium active:bg-surface-elevated transition-colors disabled:opacity-50"
         >
           <ImageIcon className="w-4 h-4 text-accent" />
           Galerie
@@ -68,7 +68,7 @@ export function PhotoPicker({ preview, onChange }: PhotoPickerProps) {
           type="button"
           disabled={compressing}
           onClick={() => cameraRef.current?.click()}
-          className="flex-1 flex items-center justify-center gap-2 py-3 rounded-xl bg-surface border border-border text-sm font-medium active:bg-surface-elevated transition-colors disabled:opacity-50"
+          className="flex-1 flex min-h-11 items-center justify-center gap-2 py-3 rounded-full bg-surface border border-border text-sm font-medium active:bg-surface-elevated transition-colors disabled:opacity-50"
         >
           <Camera className="w-4 h-4 text-accent" />
           Caméra

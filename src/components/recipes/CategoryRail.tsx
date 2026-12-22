@@ -49,7 +49,7 @@ export function CategoryRail({ active, counts, onSelect }: CategoryRailProps) {
               {count > 0 && (
                 <span
                   className={cn(
-                    "absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full text-[10px] font-semibold flex items-center justify-center",
+                    "absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full text-xs font-semibold flex items-center justify-center",
                     isActive ? "bg-white text-accent" : "bg-accent text-white"
                   )}
                 >
@@ -59,7 +59,7 @@ export function CategoryRail({ active, counts, onSelect }: CategoryRailProps) {
             </span>
             <span
               className={cn(
-                "text-[11px] font-medium",
+                "text-xs font-medium",
                 isActive ? "text-accent" : "text-muted"
               )}
             >

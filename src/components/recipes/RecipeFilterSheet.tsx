@@ -44,7 +44,7 @@ export function RecipeFilterSheet({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-xl active:bg-surface"
+            className="p-2 min-h-11 min-w-11 rounded-full active:bg-surface"
             aria-label="Fermer"
           >
             <X className="w-5 h-5" />
@@ -118,7 +118,7 @@ export function RecipeFilterSheet({
           </div>
         </div>
 
-        <div className="flex gap-2 px-4 py-3 border-t border-border">
+        <div className="flex gap-2 px-4 py-3 border-t border-border bg-background/90 backdrop-blur-md">
           <Button variant="secondary" className="flex-1" onClick={onReset}>
             Réinitialiser
           </Button>
