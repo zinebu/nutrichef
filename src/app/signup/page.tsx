@@ -121,7 +121,7 @@ export default function SignupPage() {
             required
           />
           {error && (
-            <p className="text-sm text-red-500 bg-red-500/10 rounded-lg px-3 py-2">{error}</p>
+            <p className="text-sm text-accent bg-accent-soft rounded-2xl px-3 py-2">{error}</p>
           )}
           <Button type="submit" className="w-full rounded-full" disabled={loading}>
             {loading ? "Création..." : "S'inscrire"}

@@ -25,9 +25,9 @@ export function ThemeSelector() {
             type="button"
             onClick={() => setTheme(value)}
             className={cn(
-              "flex flex-col items-center gap-1.5 py-3 rounded-xl border text-xs font-medium transition-colors",
+              "flex min-h-11 flex-col items-center gap-1.5 py-3 rounded-2xl border text-xs font-medium transition-colors",
               theme === value
-                ? "bg-accent/10 border-accent text-accent"
+                ? "bg-accent-soft border-accent/30 text-accent"
                 : "bg-surface border-border text-muted active:bg-surface-elevated"
             )}
           >

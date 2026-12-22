@@ -62,7 +62,7 @@ function SlotRow({
       >
         <span
           className={cn(
-            "w-9 h-9 rounded-xl flex items-center justify-center shrink-0",
+            "w-11 h-11 rounded-2xl flex items-center justify-center shrink-0",
             recipe ? "bg-accent/12 text-accent" : "bg-surface text-muted"
           )}
         >
@@ -73,7 +73,7 @@ function SlotRow({
           <>
             <RecipeThumb recipe={recipe} size="xs" />
             <div className="flex-1 min-w-0">
-              <p className="text-[10px] uppercase tracking-wide text-muted flex items-center gap-1">
+              <p className="text-xs uppercase tracking-wide text-muted flex items-center gap-1">
                 {label}
                 {isDefault && <Star className="w-2.5 h-2.5 fill-accent text-accent" />}
               </p>
@@ -88,7 +88,7 @@ function SlotRow({
         ) : (
           <>
             <div className="flex-1 min-w-0">
-              <p className="text-[10px] uppercase tracking-wide text-muted">{label}</p>
+              <p className="text-xs uppercase tracking-wide text-muted">{label}</p>
               <p className="text-sm text-muted">À choisir</p>
             </div>
             <Plus className="w-4 h-4 text-muted shrink-0" />
@@ -196,7 +196,7 @@ export function DayPlanner({ day }: { day: number }) {
                 <span
                   className={cn(
                     "font-medium",
-                    total > DAILY_CALORIE_TARGET * 1.15 ? "text-red-500" : "text-foreground"
+                    total > DAILY_CALORIE_TARGET * 1.15 ? "text-accent" : "text-foreground"
                   )}
                 >
                   {Math.round(total)}
@@ -227,7 +227,7 @@ export function DayPlanner({ day }: { day: number }) {
         </div>
 
         <div className="pt-1 space-y-2">
-          <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-muted">
+          <div className="flex items-center gap-1.5 text-xs uppercase tracking-wide text-muted">
             <Cookie className="w-3 h-3" />
             Snacks
             <span className="normal-case tracking-normal text-muted/70">(facultatif)</span>
@@ -248,7 +248,7 @@ export function DayPlanner({ day }: { day: number }) {
                 <button
                   type="button"
                   onClick={() => removeMealItem(item)}
-                  className="w-5 h-5 rounded-full flex items-center justify-center active:bg-border"
+                  className="w-11 h-11 -my-3 rounded-full flex items-center justify-center active:bg-border"
                   aria-label={`Retirer ${recipe.name}`}
                 >
                   <X className="w-3 h-3" />
@@ -259,7 +259,7 @@ export function DayPlanner({ day }: { day: number }) {
             <button
               type="button"
               onClick={() => setSnackOpen(true)}
-              className="flex items-center gap-1 px-3 py-1.5 rounded-full border border-dashed border-border text-xs text-muted tap-scale"
+              className="flex min-h-11 items-center gap-1 px-3 py-1.5 rounded-full border border-border text-xs text-muted tap-scale"
             >
               <Plus className="w-3 h-3" />
               Ajouter
@@ -297,7 +297,7 @@ export function DayPlanner({ day }: { day: number }) {
             <button
               type="button"
               onClick={() => setSuggestions(null)}
-              className="p-1 rounded-full active:bg-surface"
+              className="p-1 min-h-11 min-w-11 rounded-full active:bg-surface"
               aria-label="Fermer les suggestions"
             >
               <X className="w-4 h-4 text-muted" />
@@ -317,7 +317,7 @@ export function DayPlanner({ day }: { day: number }) {
               >
                 <RecipeThumb recipe={recipe} size="sm" />
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] uppercase tracking-wide text-muted">{slotLabel}</p>
+                  <p className="text-xs uppercase tracking-wide text-muted">{slotLabel}</p>
                   <p className="text-sm font-medium truncate">{recipe.name}</p>
                   <p className="text-xs text-muted line-clamp-2">{suggestion.reason}</p>
                 </div>

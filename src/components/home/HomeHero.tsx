@@ -17,12 +17,14 @@ export function HomeHero({ recipeCount, favoriteCount, shoppingLeft }: HomeHeroP
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0 home-hero-bg" aria-hidden />
+      <div className="absolute -top-8 -right-8 w-40 h-40 rounded-full bg-coral/15 blur-2xl home-float" aria-hidden />
+      <div className="absolute top-24 -left-10 w-32 h-32 rounded-full bg-accent-soft/70 blur-xl home-float-delayed" aria-hidden />
 
       <div className="relative px-4 pt-safe pb-5 max-w-lg mx-auto">
         <div className="flex items-center justify-between h-14">
           <CherryLogo size="md" animate />
           <Link href="/recettes/nouvelle">
-            <Button size="sm" className="rounded-full w-9 h-9 p-0 shadow-md shadow-accent/20">
+            <Button size="sm" className="rounded-full w-11 h-11 min-w-11 p-0 shadow-sm">
               <Plus className="w-5 h-5" />
             </Button>
           </Link>
@@ -30,11 +32,10 @@ export function HomeHero({ recipeCount, favoriteCount, shoppingLeft }: HomeHeroP
 
         <div className="mt-2 animate-fade-up">
           <p className="text-sm text-muted capitalize">{formatTodayDate()}</p>
-          <h1 className="font-display text-[2.35rem] leading-tight text-foreground mt-1 tracking-[-0.02em]">
-            {getGreeting()}
-            <span className="text-accent">.</span>
+          <h1 className="font-handwritten text-[2.75rem] leading-tight text-accent mt-1">
+            {getGreeting()} !
           </h1>
-          <p className="text-sm text-muted mt-1.5">Qu&apos;est-ce qu&apos;on cuisine aujourd&apos;hui ?</p>
+          <p className="text-sm text-muted mt-1">Qu&apos;est-ce qu&apos;on cuisine aujourd&apos;hui ?</p>
         </div>
 
         <div className="flex gap-2 mt-5 overflow-x-auto scrollbar-hide animate-fade-up stagger-1">
@@ -66,10 +67,10 @@ function StatPill({
   return (
     <Link
       href={href}
-      className="tap-scale shrink-0 flex items-center gap-2 pl-3 pr-2 py-2 rounded-full bg-surface/80 backdrop-blur-sm border border-border/80 shadow-sm"
+      className="tap-scale shrink-0 flex items-center gap-2 pl-3 pr-2 py-2 rounded-full bg-white/90 backdrop-blur-sm border border-border/80 shadow-rose-soft"
     >
       <div>
-        <p className="text-[10px] text-muted uppercase tracking-wide leading-none">{label}</p>
+        <p className="text-xs text-muted uppercase tracking-wide leading-none">{label}</p>
         <p className={`text-lg font-semibold leading-tight ${highlight ? "text-accent" : ""}`}>
           {value}
         </p>

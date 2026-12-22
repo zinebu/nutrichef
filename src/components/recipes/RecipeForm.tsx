@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Loader2, Sparkles } from "lucide-react";
 import { PhotoPicker } from "@/components/recipes/PhotoPicker";
+import { RecipeDictation } from "@/components/recipes/RecipeDictation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Card } from "@/components/ui/Card";
@@ -23,6 +24,7 @@ import type {
   RecipeCategory,
   RecipeTag,
   CookingType,
+  OrganizedRecipe,
 } from "@/types";
 
 const FAT_TYPES = [
@@ -106,6 +108,29 @@ export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormP
 
   const handlePhoto = (dataUrl: string) => setPhotoPreview(dataUrl);
 
+  const applyOrganized = (recipe: OrganizedRecipe) => {
+    setName(recipe.name);
+    setDescription(recipe.description);
+    setCategory(recipe.category);
+    setTags(recipe.tags);
+    setCookingType(recipe.cookingType);
+    setPrepTime(recipe.prepTimeMinutes);
+    setServings(recipe.servings);
+    setIngredients(recipe.ingredients);
+    if (recipe.cookingFatType && recipe.cookingFatQuantity) {
+      setFatType(recipe.cookingFatType);
+      setFatQuantity(recipe.cookingFatQuantity);
+      setFatUnit(recipe.cookingFatUnit ?? "c. à soupe");
+    } else {
+      setFatType(FAT_TYPES[0]);
+      setFatQuantity(0);
+      setFatUnit(FAT_UNITS[0]);
+    }
+    setCookedWeight(recipe.totalCookedWeightG ?? 0);
+    setExtras(recipe.extras);
+    setNutrition(null);
+  };
+
   const toggleTag = (tag: RecipeTag) => {
     setTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
@@ -179,6 +204,8 @@ export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormP
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6 pb-8">
+      <RecipeDictation onApply={applyOrganized} />
+
       <PhotoPicker preview={photoPreview} onChange={handlePhoto} />
 
       <Input label="Nom de la recette" value={name} onChange={(e) => setName(e.target.value)} required />
@@ -189,7 +216,7 @@ export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormP
           value={description}
           onChange={(e) => setDescription(e.target.value)}
           rows={3}
-          className="mt-1.5 w-full px-4 py-3 rounded-2xl bg-surface-elevated border border-border/50 focus:outline-none focus:ring-2 focus:ring-accent/50 resize-none"
+          className="mt-1.5 w-full px-4 py-3 rounded-2xl bg-surface border border-border focus:outline-none focus:ring-2 focus:ring-accent/50 resize-none"
           placeholder="Décrivez votre recette..."
         />
       </div>
@@ -332,7 +359,7 @@ export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormP
         </div>
       </Card>
 
-      <Card className="space-y-3">
+      <Card className="space-y-3 bg-accent-soft/35 border-accent/20">
         <div className="flex items-center justify-between">
           <h3 className="font-medium flex items-center gap-2">
             <Sparkles className="w-5 h-5 text-accent" />

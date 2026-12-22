@@ -27,7 +27,7 @@ export function MobileHeader({
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 bg-background/90 backdrop-blur-md px-4 pt-safe",
+        "sticky top-0 z-40 bg-background/85 backdrop-blur-xl px-4 pt-safe",
         className
       )}
     >
@@ -36,7 +36,7 @@ export function MobileHeader({
           {showBack && (
             <button
               onClick={() => router.back()}
-              className="p-2 -ml-2 rounded-lg active:bg-surface transition-colors shrink-0"
+              className="p-2 -ml-2 min-h-11 min-w-11 rounded-full active:bg-surface transition-colors shrink-0"
               aria-label="Retour"
             >
               <ChevronLeft className="w-6 h-6" />
@@ -50,7 +50,7 @@ export function MobileHeader({
                 "truncate",
                 handwritten
                   ? "font-handwritten text-3xl text-accent"
-                  : "text-base font-medium"
+                  : "text-lg font-semibold tracking-tight"
               )}
             >
               {title}

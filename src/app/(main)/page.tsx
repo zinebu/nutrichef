@@ -61,7 +61,7 @@ export default function DashboardPage() {
         <div className="h-52 home-hero-bg animate-pulse" />
         <div className="px-4 space-y-4 mt-4">
           <div className="h-44 rounded-3xl bg-surface animate-pulse" />
-          <div className="h-24 rounded-2xl bg-surface animate-pulse" />
+          <div className="h-24 rounded-3xl bg-surface animate-pulse" />
         </div>
       </main>
     );

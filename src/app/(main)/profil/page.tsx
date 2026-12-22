@@ -59,7 +59,7 @@ export default function ProfilPage() {
           <div>
             <p className="font-semibold">{email ?? "Utilisateur"}</p>
             <p className="text-sm text-muted">
-              {isDemo ? "Données sur cet appareil" : "Compte NutriChef"}
+              {isDemo ? "Données sur cet appareil" : "Compte Rubie"}
             </p>
           </div>
         </Card>

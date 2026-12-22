@@ -110,7 +110,7 @@ export function SnackSheet({
                   setError(null);
                   setResult(null);
                 }}
-                className="p-2 -ml-2 rounded-full active:bg-surface shrink-0"
+                className="p-2 -ml-2 min-h-11 min-w-11 rounded-full active:bg-surface shrink-0"
                 aria-label="Retour"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -126,7 +126,7 @@ export function SnackSheet({
           <button
             type="button"
             onClick={onClose}
-            className="p-2 rounded-full active:bg-surface shrink-0"
+            className="p-2 min-h-11 min-w-11 rounded-full active:bg-surface shrink-0"
             aria-label="Fermer"
           >
             <X className="w-5 h-5" />
@@ -141,9 +141,9 @@ export function SnackSheet({
               <button
                 type="button"
                 onClick={() => setStep("homemade")}
-                className="w-full flex items-center gap-3 p-4 rounded-2xl bg-surface border border-border text-left tap-scale"
+                className="w-full min-h-11 flex items-center gap-3 p-4 rounded-3xl bg-surface border border-border text-left tap-scale shadow-rose-soft"
               >
-                <span className="w-11 h-11 rounded-2xl bg-accent/12 flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
                   <ChefHat className="w-5 h-5 text-accent" strokeWidth={1.75} />
                 </span>
                 <span className="flex-1">
@@ -157,9 +157,9 @@ export function SnackSheet({
               <button
                 type="button"
                 onClick={() => setStep("bought")}
-                className="w-full flex items-center gap-3 p-4 rounded-2xl bg-surface border border-border text-left tap-scale"
+                className="w-full min-h-11 flex items-center gap-3 p-4 rounded-3xl bg-surface border border-border text-left tap-scale shadow-rose-soft"
               >
-                <span className="w-11 h-11 rounded-2xl bg-accent/12 flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
                   <ShoppingBag className="w-5 h-5 text-accent" strokeWidth={1.75} />
                 </span>
                 <span className="flex-1">
@@ -265,8 +265,8 @@ export function SnackSheet({
                 </Button>
 
                 {error && (
-                  <div className="space-y-2 rounded-2xl border border-red-500/30 bg-red-500/5 p-3">
-                    <p className="text-sm text-red-500 leading-snug">{error}</p>
+                  <div className="space-y-2 rounded-2xl border border-accent/30 bg-accent-soft p-3">
+                    <p className="text-sm text-accent leading-snug">{error}</p>
                     <p className="text-xs text-muted">
                       Tu peux saisir les calories lues sur l&apos;emballage.
                     </p>
@@ -319,7 +319,7 @@ export function SnackSheet({
                     ].map((macro) => (
                       <div key={macro.label} className="rounded-xl bg-surface py-2">
                         <p className="text-sm font-medium">{Math.round(macro.value)}g</p>
-                        <p className="text-[10px] text-muted">{macro.label}</p>
+                        <p className="text-xs text-muted">{macro.label}</p>
                       </div>
                     ))}
                   </div>
@@ -351,7 +351,7 @@ export function SnackSheet({
                         {snack.photo_url ? (
                           <RecipeThumb recipe={snack} size="sm" />
                         ) : (
-                          <span className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center shrink-0">
+                          <span className="w-14 h-14 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
                             <Cookie className="w-5 h-5 text-accent/60" strokeWidth={1.5} />
                           </span>
                         )}

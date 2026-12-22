@@ -9,10 +9,10 @@ interface CherryLogoProps {
 }
 
 const sizes = {
-  sm: { icon: 22, text: "text-xl" },
-  md: { icon: 28, text: "text-2xl" },
-  lg: { icon: 36, text: "text-3xl" },
-  xl: { icon: 44, text: "text-4xl" },
+  sm: { icon: 20, text: "text-2xl" },
+  md: { icon: 26, text: "text-3xl" },
+  lg: { icon: 32, text: "text-4xl" },
+  xl: { icon: 40, text: "text-5xl" },
 };
 
 export function CherryLogo({ size = "md", className, animate = false }: CherryLogoProps) {
@@ -28,12 +28,10 @@ export function CherryLogo({ size = "md", className, animate = false }: CherryLo
     >
       <CherryIcon size={s.icon} />
       <span
-        className={cn(
-          s.text,
-          "font-display font-semibold tracking-[-0.03em] text-accent"
-        )}
+        aria-label={APP_NAME}
+        className={cn(s.text, "font-sans font-bold tracking-tight")}
       >
-        {APP_NAME}
+        rub<span aria-hidden className="wordmark-i">ı</span>e
       </span>
     </div>
   );

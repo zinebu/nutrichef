@@ -19,7 +19,7 @@ export function Checkbox({ checked, onChange, label, className }: CheckboxProps)
         aria-checked={checked}
         onClick={() => onChange(!checked)}
         className={cn(
-          "w-6 h-6 rounded-lg border-2 flex items-center justify-center transition-all shrink-0",
+          "w-11 h-11 rounded-2xl border-2 flex items-center justify-center transition-all shrink-0",
           checked
             ? "bg-accent border-accent"
             : "border-border group-hover:border-accent/50"

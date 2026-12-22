@@ -20,8 +20,8 @@ export const RecipeCard = memo(function RecipeCard({ recipe, onToggleFavorite }:
 
   return (
     <Link href={`/recettes/${recipe.id}`} className="block tap-scale">
-      <div className="flex gap-3 p-3 items-center rounded-xl bg-surface border border-border active:border-accent/40 transition-colors duration-200">
-        <div className="relative w-14 h-14 rounded-full overflow-hidden bg-accent/10 shrink-0 flex items-center justify-center">
+      <div className="flex gap-3 p-3 items-center rounded-3xl bg-surface border border-border shadow-rose-soft active:border-accent/40 transition-colors duration-200">
+        <div className="relative w-14 h-14 rounded-2xl overflow-hidden bg-accent-soft shrink-0 flex items-center justify-center">
           {recipe.photo_url ? (
             recipe.photo_url.startsWith("data:") ? (
               // eslint-disable-next-line @next/next/no-img-element
@@ -69,7 +69,7 @@ export const RecipeCard = memo(function RecipeCard({ recipe, onToggleFavorite }:
             onToggleFavorite?.(recipe.id);
             e.currentTarget.classList.add("animate-pop");
           }}
-          className="p-2 shrink-0"
+          className="p-2 min-h-11 min-w-11 rounded-full flex items-center justify-center shrink-0"
         >
           <Heart
             className={cn(

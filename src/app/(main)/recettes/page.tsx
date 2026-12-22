@@ -124,7 +124,7 @@ export default function RecipesPage() {
             <SlidersHorizontal className="w-3.5 h-3.5" />
             Affiner
             {advancedCount > 0 && (
-              <span className="ml-0.5 px-1.5 rounded-full bg-white/25 text-[10px]">
+                <span className="ml-0.5 px-1.5 rounded-full bg-white/25 text-xs">
                 {advancedCount}
               </span>
             )}
@@ -214,9 +214,9 @@ function Chip({
       type="button"
       onClick={onClick}
       className={cn(
-        "tap-scale shrink-0 flex items-center gap-1.5 px-3.5 h-9 rounded-full text-xs font-medium border transition-colors",
+        "tap-scale shrink-0 flex items-center gap-1.5 px-3.5 min-h-11 rounded-full text-xs font-medium border transition-colors",
         active
-          ? "bg-accent border-accent text-accent-foreground shadow-sm shadow-accent/20"
+          ? "bg-accent-soft border-accent/20 text-accent"
           : "bg-surface border-border text-muted"
       )}
     >
@@ -228,7 +228,7 @@ function Chip({
 function EmptyState({ hasRecipes }: { hasRecipes: boolean }) {
   return (
     <div className="flex flex-col items-center text-center py-14 px-6">
-      <div className="w-20 h-20 rounded-3xl bg-accent/10 flex items-center justify-center mb-4">
+      <div className="w-20 h-20 rounded-3xl bg-accent-soft flex items-center justify-center mb-4">
         <ChefHat className="w-9 h-9 text-accent/70" strokeWidth={1.5} />
       </div>
       <p className="font-handwritten text-3xl text-accent">
@@ -237,12 +237,12 @@ function EmptyState({ hasRecipes }: { hasRecipes: boolean }) {
       <p className="text-sm text-muted mt-2 max-w-xs">
         {hasRecipes
           ? "Essaie un autre mot-clé ou enlève quelques filtres."
-          : "Prends une photo de ton plat, NutriChef s'occupe de la nutrition."}
+          : "Prends une photo de ton plat, Rubie s'occupe de la nutrition."}
       </p>
       {!hasRecipes && (
         <Link
           href="/recettes/nouvelle"
-          className="tap-scale mt-5 px-5 py-3 rounded-full bg-accent text-accent-foreground text-sm font-medium shadow-lg shadow-accent/25"
+          className="tap-scale mt-5 min-h-11 px-5 py-3 rounded-full bg-foreground text-white text-sm font-semibold shadow-sm"
         >
           Créer ma première recette
         </Link>

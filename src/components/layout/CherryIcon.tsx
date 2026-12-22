@@ -10,31 +10,18 @@ export function CherryIcon({ className, size = 24 }: CherryIconProps) {
     <svg
       width={size}
       height={size}
-      viewBox="0 0 32 32"
+      viewBox="0 0 512 512"
       fill="none"
       className={cn("shrink-0", className)}
       aria-hidden
     >
-      <path
-        d="M16.2 4.2C16.2 4.2 18.8 8.6 18.4 12.4C18.2 14.1 17.1 15.2 15.5 15.2C13.9 15.2 12.9 14 13.1 12.3C13.5 8.5 16.2 4.2 16.2 4.2Z"
-        fill="#3F8F5A"
-      />
-      <path
-        d="M16.2 5.5C14.4 7.8 12.2 9.2 10.1 9.8"
-        stroke="#2F6B44"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <path
-        d="M16.2 6.2C18.1 8.4 20.4 9.6 22.5 10"
-        stroke="#2F6B44"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-      />
-      <circle cx="11.2" cy="21.2" r="6.2" fill="#C73B4A" />
-      <circle cx="12.6" cy="19.4" r="1.7" fill="#fff" opacity="0.35" />
-      <circle cx="21.4" cy="22.4" r="5.6" fill="#A82D3C" />
-      <circle cx="22.6" cy="20.8" r="1.4" fill="#fff" opacity="0.28" />
+      <rect width="512" height="512" rx="76" fill="var(--accent-soft)" />
+      <path d="M284 129c4 16 10 22 26 26-16 4-22 10-26 26-4-16-10-22-26-26 16-4 22-10 26-26Z" fill="var(--coral)" />
+      <path d="M256 199c-1-9 3-17 11-22" fill="none" stroke="var(--coral)" strokeWidth="5" strokeLinecap="round" />
+      <path d="M197 251c5-36 29-54 59-54s54 18 59 54" fill="var(--coral)" />
+      <circle cx="244" cy="238" r="5.5" fill="var(--foreground)" />
+      <circle cx="268" cy="238" r="5.5" fill="var(--foreground)" />
+      <path d="M112 233c17 0 28 18 56 30 30 13 62 17 88 17s58-4 88-17c28-12 39-30 56-30 20 0 26 17 21 36-16 54-76 114-165 114S107 323 91 269c-5-19 1-36 21-36Z" fill="var(--coral)" />
     </svg>
   );
 }
