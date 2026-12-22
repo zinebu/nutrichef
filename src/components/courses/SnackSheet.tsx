@@ -118,7 +118,7 @@ export function SnackSheet({
             )}
             <div className="min-w-0">
               <p className="text-xs text-muted uppercase tracking-wide">{dayLabel}</p>
-              <h3 className="font-handwritten text-2xl text-accent leading-tight truncate">
+              <h3 className="section-title leading-tight truncate">
                 {title}
               </h3>
             </div>
@@ -141,7 +141,7 @@ export function SnackSheet({
               <button
                 type="button"
                 onClick={() => setStep("homemade")}
-                className="w-full min-h-11 flex items-center gap-3 p-4 rounded-3xl bg-surface border border-border text-left tap-scale shadow-rose-soft"
+                className="w-full min-h-11 flex items-center gap-3 p-4 rounded-2xl bg-surface border border-border text-left tap-scale shadow-rose-soft"
               >
                 <span className="w-11 h-11 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
                   <ChefHat className="w-5 h-5 text-accent" strokeWidth={1.75} />
@@ -157,7 +157,7 @@ export function SnackSheet({
               <button
                 type="button"
                 onClick={() => setStep("bought")}
-                className="w-full min-h-11 flex items-center gap-3 p-4 rounded-3xl bg-surface border border-border text-left tap-scale shadow-rose-soft"
+                className="w-full min-h-11 flex items-center gap-3 p-4 rounded-2xl bg-surface border border-border text-left tap-scale shadow-rose-soft"
               >
                 <span className="w-11 h-11 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
                   <ShoppingBag className="w-5 h-5 text-accent" strokeWidth={1.75} />
@@ -304,7 +304,7 @@ export function SnackSheet({
                           .join(" · ")}
                       </p>
                     </div>
-                    <p className="font-handwritten text-3xl text-accent leading-none shrink-0">
+                    <p className="text-xl font-bold text-foreground leading-none shrink-0">
                       {Math.round(result.caloriesPerServing)}
                       <span className="text-sm font-sans ml-1">kcal</span>
                     </p>

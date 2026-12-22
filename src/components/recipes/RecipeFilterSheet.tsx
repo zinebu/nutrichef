@@ -40,7 +40,7 @@ export function RecipeFilterSheet({
 
       <div className="relative w-full max-w-lg bg-background rounded-t-3xl max-h-[85vh] flex flex-col animate-fade-up pb-safe">
         <div className="flex items-center justify-between px-4 py-4 border-b border-border">
-          <h2 className="font-handwritten text-2xl text-accent">Affiner</h2>
+          <h2 className="section-title">Affiner</h2>
           <button
             type="button"
             onClick={onClose}

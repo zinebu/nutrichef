@@ -75,7 +75,7 @@ export default function DashboardPage() {
         shoppingLeft={shoppingLeft}
       />
 
-      <div className="px-4 space-y-7 -mt-1">
+      <div className="px-4 space-y-6 -mt-1">
         <TodaySpotlight
           recipe={todayRecipe}
           slotLabel={currentSlotLabel}

@@ -20,13 +20,13 @@ export function TodaySpotlight({ recipe, slotLabel, dayCalories }: TodaySpotligh
         <div className="relative overflow-hidden rounded-3xl border border-border bg-accent-soft/60 p-5">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center shrink-0">
-              <CalendarDays className="w-7 h-7 text-accent" strokeWidth={1.5} />
+              <CalendarDays className="w-7 h-7 text-sage" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
-              <p className="text-xs text-accent font-medium uppercase tracking-wide">
+              <p className="text-xs text-muted font-medium uppercase tracking-wide">
                 {getTodayLabel()}
               </p>
-              <p className="font-handwritten text-2xl text-accent leading-tight mt-0.5">
+              <p className="section-title mt-0.5">
                 Planifie ta semaine
               </p>
               <p className="text-sm text-muted mt-1">
@@ -51,7 +51,7 @@ export function TodaySpotlight({ recipe, slotLabel, dayCalories }: TodaySpotligh
           <p className="text-xs uppercase tracking-widest opacity-80">
             {getTodayLabel()} — {slotLabel ?? "Au menu"}
           </p>
-          <h2 className="font-handwritten text-3xl leading-tight mt-1">{recipe.name}</h2>
+          <h2 className="text-xl font-bold leading-tight mt-1">{recipe.name}</h2>
           <div className="flex items-center gap-3 mt-2 text-sm opacity-90">
             {recipe.calories_per_serving && (
               <span>{Math.round(recipe.calories_per_serving)} kcal</span>

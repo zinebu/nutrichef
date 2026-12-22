@@ -20,7 +20,7 @@ export const RecipeCard = memo(function RecipeCard({ recipe, onToggleFavorite }:
 
   return (
     <Link href={`/recettes/${recipe.id}`} className="block tap-scale">
-      <div className="flex gap-3 p-3 items-center rounded-3xl bg-surface border border-border shadow-rose-soft active:border-accent/40 transition-colors duration-200">
+      <div className="flex gap-3 p-3 items-center rounded-2xl bg-surface border border-border shadow-rose-soft active:border-accent/40 transition-colors duration-200">
         <div className="relative w-14 h-14 rounded-2xl overflow-hidden bg-accent-soft shrink-0 flex items-center justify-center">
           {recipe.photo_url ? (
             recipe.photo_url.startsWith("data:") ? (

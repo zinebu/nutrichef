@@ -95,52 +95,52 @@ export default function RecipesPage() {
         onViewChange={setView}
       />
 
-      <main className="max-w-lg mx-auto px-4 pb-8 space-y-5">
-        <CategoryRail
-          active={filters.category}
-          counts={counts}
-          onSelect={(category: RecipeCategory | "") =>
-            setFilters((prev) => ({
-              ...prev,
-              category: prev.category === category ? "" : category,
-            }))
-          }
-        />
-
-        <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide -mx-4 px-4">
-          <Chip
-            active={filters.favoritesOnly}
-            onClick={() =>
-              setFilters((prev) => ({ ...prev, favoritesOnly: !prev.favoritesOnly }))
-            }
-          >
-            <Heart
-              className={cn("w-3.5 h-3.5", filters.favoritesOnly && "fill-current")}
+      <main className="max-w-lg mx-auto px-4 pb-8 space-y-6">
+        <div className="edge-fade-right -mx-4">
+          <div className="flex items-center gap-2 overflow-x-auto scrollbar-hide px-4 py-1">
+            <CategoryRail
+              active={filters.category}
+              counts={counts}
+              onSelect={(category: RecipeCategory | "") =>
+                setFilters((prev) => ({
+                  ...prev,
+                  category: prev.category === category ? "" : category,
+                }))
+              }
             />
-            Favoris
-          </Chip>
-
-          <Chip active={advancedCount > 0} onClick={() => setShowFilters(true)}>
-            <SlidersHorizontal className="w-3.5 h-3.5" />
-            Affiner
-            {advancedCount > 0 && (
-                <span className="ml-0.5 px-1.5 rounded-full bg-white/25 text-xs">
-                {advancedCount}
-              </span>
-            )}
-          </Chip>
-
-          <Chip active={sort !== "recent"} onClick={cycleSort}>
-            <ArrowUpDown className="w-3.5 h-3.5" />
-            {SORT_LABELS[sort]}
-          </Chip>
-
-          {(advancedCount > 0 || filters.favoritesOnly || filters.category) && (
-            <Chip active={false} onClick={() => setFilters(EMPTY_FILTERS)}>
-              <X className="w-3.5 h-3.5" />
-              Effacer
-            </Chip>
-          )}
+            <div className="contents">
+              <Chip
+                active={filters.favoritesOnly}
+                onClick={() =>
+                  setFilters((prev) => ({ ...prev, favoritesOnly: !prev.favoritesOnly }))
+                }
+              >
+                <Heart
+                  className={cn("w-3.5 h-3.5", filters.favoritesOnly && "fill-current")}
+                />
+                Favoris
+              </Chip>
+              <Chip active={advancedCount > 0} onClick={() => setShowFilters(true)}>
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                Affiner
+                {advancedCount > 0 && (
+                  <span className="ml-0.5 px-1.5 rounded-full bg-white/25 text-xs">
+                    {advancedCount}
+                  </span>
+                )}
+              </Chip>
+              <Chip active={sort !== "recent"} onClick={cycleSort}>
+                <ArrowUpDown className="w-3.5 h-3.5" />
+                {SORT_LABELS[sort]}
+              </Chip>
+              {(advancedCount > 0 || filters.favoritesOnly || filters.category) && (
+                <Chip active={false} onClick={() => setFilters(EMPTY_FILTERS)}>
+                  <X className="w-3.5 h-3.5" />
+                  Effacer
+                </Chip>
+              )}
+            </div>
+          </div>
         </div>
 
         {loading ? (
@@ -150,7 +150,6 @@ export default function RecipesPage() {
               <div
                 key={i}
                 className="aspect-[3/4] rounded-3xl bg-surface animate-pulse"
-                style={{ animationDelay: `${i * 0.08}s` }}
               />
             ))}
           </div>
@@ -162,7 +161,6 @@ export default function RecipesPage() {
               <div
                 key={recipe.id}
                 className={cn("animate-fade-up", i % 5 === 0 && "col-span-2")}
-                style={{ animationDelay: `${Math.min(i, 8) * 0.05}s`, opacity: 0 }}
               >
                 <RecipeTile
                   recipe={recipe}
@@ -174,11 +172,10 @@ export default function RecipesPage() {
           </div>
         ) : (
           <div className="space-y-2">
-            {filtered.map((recipe, i) => (
+            {filtered.map((recipe) => (
               <div
                 key={recipe.id}
                 className="animate-fade-up"
-                style={{ animationDelay: `${Math.min(i, 10) * 0.04}s`, opacity: 0 }}
               >
                 <RecipeCard recipe={recipe} onToggleFavorite={toggleFavorite} />
               </div>
@@ -214,13 +211,19 @@ function Chip({
       type="button"
       onClick={onClick}
       className={cn(
-        "tap-scale shrink-0 flex items-center gap-1.5 px-3.5 min-h-11 rounded-full text-xs font-medium border transition-colors",
-        active
-          ? "bg-accent-soft border-accent/20 text-accent"
-          : "bg-surface border-border text-muted"
+        "tap-scale shrink-0 flex min-h-11 items-center rounded-full p-1"
       )}
     >
-      {children}
+      <span
+        className={cn(
+          "flex h-8 items-center gap-1.5 rounded-full border px-3 text-xs font-medium transition-colors",
+          active
+            ? "bg-accent-soft border-accent/20 text-accent"
+            : "bg-surface border-border text-muted"
+        )}
+      >
+        {children}
+      </span>
     </button>
   );
 }
@@ -231,7 +234,7 @@ function EmptyState({ hasRecipes }: { hasRecipes: boolean }) {
       <div className="w-20 h-20 rounded-3xl bg-accent-soft flex items-center justify-center mb-4">
         <ChefHat className="w-9 h-9 text-accent/70" strokeWidth={1.5} />
       </div>
-      <p className="font-handwritten text-3xl text-accent">
+      <p className="section-title">
         {hasRecipes ? "Aucun résultat" : "Ton carnet est vide"}
       </p>
       <p className="text-sm text-muted mt-2 max-w-xs">
@@ -242,7 +245,7 @@ function EmptyState({ hasRecipes }: { hasRecipes: boolean }) {
       {!hasRecipes && (
         <Link
           href="/recettes/nouvelle"
-          className="tap-scale mt-5 min-h-11 px-5 py-3 rounded-full bg-foreground text-white text-sm font-semibold shadow-sm"
+          className="tap-scale mt-5 min-h-[52px] px-5 py-3 rounded-full bg-accent text-white text-sm font-semibold shadow-sm"
         >
           Créer ma première recette
         </Link>

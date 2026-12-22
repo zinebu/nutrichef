@@ -16,10 +16,10 @@ export function RecipeCarousel({ recipes, title, emptyLabel, emptyHref }: Recipe
   if (recipes.length === 0) {
     return (
       <section className="animate-fade-up stagger-4">
-        <h2 className="font-handwritten text-2xl text-accent mb-3">{title}</h2>
+        <h2 className="section-title mb-3">{title}</h2>
         <Link
           href={emptyHref}
-          className="tap-scale flex min-h-11 items-center justify-center gap-2 py-8 rounded-3xl border border-border bg-surface text-muted shadow-rose-soft"
+          className="tap-scale flex min-h-11 items-center justify-center gap-2 py-8 rounded-2xl border border-border bg-surface text-muted shadow-rose-soft"
         >
           <PenLine className="w-5 h-5" />
           <span className="text-sm">{emptyLabel}</span>
@@ -31,8 +31,8 @@ export function RecipeCarousel({ recipes, title, emptyLabel, emptyHref }: Recipe
   return (
     <section className="animate-fade-up stagger-4">
       <div className="flex items-end justify-between mb-3">
-        <h2 className="font-handwritten text-2xl text-accent">{title}</h2>
-        <Link href="/recettes" className="text-xs text-accent font-medium tap-scale">
+        <h2 className="section-title">{title}</h2>
+        <Link href="/recettes" className="text-sm text-accent font-medium tap-scale">
           Tout voir
         </Link>
       </div>
@@ -44,7 +44,7 @@ export function RecipeCarousel({ recipes, title, emptyLabel, emptyHref }: Recipe
             href={`/recettes/${recipe.id}`}
             className="tap-scale shrink-0 snap-start w-36"
           >
-            <RecipePhoto recipe={recipe} className="w-36 h-44 rounded-3xl" sizes="150px" />
+            <RecipePhoto recipe={recipe} className="w-36 h-44 rounded-2xl" sizes="150px" />
             <p className="text-sm font-medium mt-2 line-clamp-2 leading-snug">{recipe.name}</p>
             {recipe.is_favorite && (
               <Heart className="w-3.5 h-3.5 text-accent fill-accent mt-1" />

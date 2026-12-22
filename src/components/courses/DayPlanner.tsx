@@ -189,7 +189,7 @@ export function DayPlanner({ day }: { day: number }) {
     <div className="space-y-3">
       <Card className="p-3 space-y-2.5">
         <div className="flex items-baseline justify-between">
-          <h3 className="font-handwritten text-2xl text-accent">{dayLabel}</h3>
+          <h3 className="section-title">{dayLabel}</h3>
           <p className="text-sm text-muted">
             {total > 0 ? (
               <>

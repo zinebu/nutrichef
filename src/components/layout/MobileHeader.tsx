@@ -48,9 +48,7 @@ export function MobileHeader({
             <h1
               className={cn(
                 "truncate",
-                handwritten
-                  ? "font-handwritten text-3xl text-accent"
-                  : "text-lg font-semibold tracking-tight"
+                handwritten ? "page-title" : "page-title font-sans"
               )}
             >
               {title}

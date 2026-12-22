@@ -44,10 +44,10 @@ export function RecipeHeader({
         <div className="flex items-center justify-between h-14">
           <div className="flex items-center gap-2 text-foreground">
             <CherryIcon size={24} />
-            <h1 className="font-handwritten text-3xl leading-none">Mes recettes</h1>
+            <h1 className="page-title">Mes recettes</h1>
           </div>
           <Link href="/recettes/nouvelle">
-            <Button size="sm" className="rounded-full w-11 h-11 min-w-11 p-0 shadow-sm">
+            <Button size="sm" className="rounded-full w-[52px] h-[52px] min-w-[52px] p-0 shadow-sm">
               <Plus className="w-5 h-5" />
             </Button>
           </Link>
@@ -106,7 +106,7 @@ function ViewButton({
       aria-label={label}
       className={cn(
         "w-11 h-11 rounded-full flex items-center justify-center transition-colors",
-        active ? "bg-contrast-surface text-contrast-text" : "text-muted"
+        active ? "bg-accent-soft text-accent" : "text-muted"
       )}
     >
       {children}

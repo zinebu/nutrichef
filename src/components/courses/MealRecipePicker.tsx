@@ -70,7 +70,7 @@ export function MealRecipePicker({
         <div className="flex items-center justify-between px-4 pt-4 pb-3 border-b border-border">
           <div>
             <p className="text-xs text-muted uppercase tracking-wide">{dayLabel}</p>
-            <h3 className="font-handwritten text-2xl text-accent leading-tight">{slotLabel}</h3>
+            <h3 className="section-title leading-tight">{slotLabel}</h3>
           </div>
           <button
             type="button"
@@ -122,8 +122,8 @@ export function MealRecipePicker({
                       onClose();
                     }}
                     className={cn(
-                      "text-left rounded-3xl overflow-hidden border-2 transition-all tap-scale bg-surface shadow-rose-soft",
-                      isSelected ? "border-accent shadow-md shadow-accent/20" : "border-border"
+                      "text-left rounded-2xl overflow-hidden border-2 transition-all tap-scale bg-surface shadow-rose-soft",
+                      isSelected ? "border-accent" : "border-border"
                     )}
                   >
                     <div className="relative">

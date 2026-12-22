@@ -26,12 +26,17 @@ export const RecipeTile = memo(function RecipeTile({
   return (
     <Link
       href={`/recettes/${recipe.id}`}
-      className={cn("tap-scale group block", featured && "col-span-2")}
+      className={cn(
+        "tap-scale group block",
+        featured && "col-span-2",
+        !recipe.photo_url && "overflow-hidden rounded-2xl border border-border bg-surface shadow-rose-soft"
+      )}
     >
       <div
         className={cn(
-          "relative overflow-hidden rounded-3xl bg-accent-soft shadow-rose",
-          featured ? "aspect-[16/10]" : "aspect-[3/4]"
+          "relative overflow-hidden",
+          recipe.photo_url && "rounded-2xl border border-border bg-surface shadow-rose-soft",
+          featured ? "aspect-[16/10]" : recipe.photo_url ? "aspect-[3/4]" : "aspect-[3/2]"
         )}
       >
         {recipe.photo_url ? (
@@ -55,15 +60,17 @@ export const RecipeTile = memo(function RecipeTile({
             />
           )
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-accent/15 to-accent/5">
+          <div className="absolute inset-0 flex items-center justify-center bg-accent-soft">
             <UtensilsCrossed
-              className={cn("text-accent/40", featured ? "w-12 h-12" : "w-8 h-8")}
+              className={cn("text-accent/70", featured ? "w-12 h-12" : "w-8 h-8")}
               strokeWidth={1.5}
             />
           </div>
         )}
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+        {recipe.photo_url && (
+          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
+        )}
 
         <button
           onClick={(e) => {
@@ -71,45 +78,70 @@ export const RecipeTile = memo(function RecipeTile({
             onToggleFavorite?.(recipe.id);
             e.currentTarget.classList.add("animate-pop");
           }}
-          className="absolute top-2 right-2 p-2 min-h-11 min-w-11 rounded-full bg-black/25 backdrop-blur-sm flex items-center justify-center"
+          className={cn(
+            "absolute top-2 right-2 p-2 min-h-11 min-w-11 rounded-full flex items-center justify-center",
+            recipe.photo_url ? "bg-black/25 backdrop-blur-sm" : "bg-white/90 border border-border"
+          )}
           aria-label="Favori"
         >
           <Heart
             className={cn(
               "w-4 h-4 transition-all duration-200",
-              recipe.is_favorite ? "fill-white text-white scale-110" : "text-white/80"
+              recipe.is_favorite
+                ? "fill-accent text-accent scale-110"
+                : recipe.photo_url
+                  ? "text-white/90"
+                  : "text-muted"
             )}
           />
         </button>
 
-        <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
-          <p className="text-xs uppercase tracking-widest opacity-90">
-            {categoryLabel}
-          </p>
-          <h3
-            className={cn(
-              "font-handwritten leading-tight mt-0.5 line-clamp-2",
-              featured ? "text-3xl" : "text-xl"
-            )}
-          >
+        {recipe.photo_url && (
+          <div className="absolute bottom-0 left-0 right-0 p-3 text-white">
+            <p className="text-xs uppercase tracking-widest opacity-90">
+              {categoryLabel}
+            </p>
+            <h3
+              className={cn(
+                "font-bold leading-tight mt-0.5 line-clamp-2",
+                featured ? "text-xl" : "text-base"
+              )}
+            >
+              {recipe.name}
+            </h3>
+            <div className="flex items-center gap-2.5 mt-1 text-xs opacity-95">
+              {recipe.calories_per_serving != null && (
+                <span className="flex items-center gap-1">
+                  <Flame className="w-3 h-3" />
+                  {Math.round(recipe.calories_per_serving)} kcal
+                </span>
+              )}
+              {recipe.prep_time_minutes != null && (
+                <span className="flex items-center gap-1">
+                  <Clock className="w-3 h-3" />
+                  {formatPrepTime(recipe.prep_time_minutes, { compact: true })}
+                </span>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+      {!recipe.photo_url && (
+        <div className="px-3 py-2">
+          <p className="text-xs text-muted">{categoryLabel}</p>
+          <h3 className="mt-0.5 text-sm font-bold leading-tight line-clamp-2 text-foreground">
             {recipe.name}
           </h3>
-          <div className="flex items-center gap-2.5 mt-1 text-xs opacity-95">
+          <div className="mt-1 flex items-center gap-2 text-xs text-metadata">
             {recipe.calories_per_serving != null && (
-              <span className="flex items-center gap-1">
-                <Flame className="w-3 h-3" />
-                {Math.round(recipe.calories_per_serving)} kcal
-              </span>
+              <span>{Math.round(recipe.calories_per_serving)} kcal</span>
             )}
             {recipe.prep_time_minutes != null && (
-              <span className="flex items-center gap-1">
-                <Clock className="w-3 h-3" />
-                {formatPrepTime(recipe.prep_time_minutes, { compact: true })}
-              </span>
+              <span>{formatPrepTime(recipe.prep_time_minutes, { compact: true })}</span>
             )}
           </div>
         </div>
-      </div>
+      )}
     </Link>
   );
 });

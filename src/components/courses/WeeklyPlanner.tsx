@@ -27,7 +27,7 @@ export function WeeklyPlanner({ onGenerateList }: { onGenerateList: () => void }
 
   return (
     <div className="space-y-4">
-      <h2 className="font-handwritten text-2xl text-accent">Ma semaine</h2>
+      <h2 className="section-title">Ma semaine</h2>
 
       <div className="flex gap-2 overflow-x-auto scrollbar-hide -mx-4 px-4">
         {DAYS_OF_WEEK.map((label, day) => {
@@ -43,7 +43,7 @@ export function WeeklyPlanner({ onGenerateList }: { onGenerateList: () => void }
               className={cn(
                 "tap-scale shrink-0 w-14 min-h-11 py-2 rounded-2xl border flex flex-col items-center gap-1.5 transition-colors",
                 isSelected
-                  ? "bg-accent border-accent text-white shadow-md shadow-accent/25"
+                  ? "bg-accent-soft border-accent/20 text-accent"
                   : "bg-surface border-border"
               )}
             >
@@ -55,12 +55,8 @@ export function WeeklyPlanner({ onGenerateList }: { onGenerateList: () => void }
                     className={cn(
                       "w-1.5 h-1.5 rounded-full",
                       filled.some((i) => i.meal_type === slot.value)
-                        ? isSelected
-                          ? "bg-white"
-                          : "bg-accent"
-                        : isSelected
-                          ? "bg-white/35"
-                          : "bg-border"
+                        ? "bg-sage"
+                        : "bg-border"
                     )}
                   />
                 ))}
@@ -68,7 +64,7 @@ export function WeeklyPlanner({ onGenerateList }: { onGenerateList: () => void }
               <span
                 className={cn(
                   "text-xs uppercase tracking-wide",
-                  isToday ? (isSelected ? "text-white/90" : "text-accent") : "opacity-0"
+                  isToday ? "text-sage" : "opacity-0"
                 )}
               >
                 Auj.
@@ -149,6 +145,9 @@ export function ShoppingListView({
   if (items.length === 0) {
     return (
       <Card className="text-center py-8">
+        <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-sage-soft text-sage">
+          <ShoppingCart className="h-5 w-5" aria-hidden="true" />
+        </span>
         <p className="text-muted text-sm">
           Planifiez vos repas de la semaine pour générer automatiquement votre liste.
         </p>
@@ -173,11 +172,11 @@ export function ShoppingListView({
                   type="checkbox"
                   checked={item.is_checked}
                   onChange={() => onToggle(item.id)}
-                  className="w-5 h-5 rounded accent-accent"
+                  className="w-5 h-5 rounded accent-sage"
                 />
                 <span
                   className={`flex-1 text-sm ${
-                    item.is_checked ? "line-through text-muted" : ""
+                    item.is_checked ? "line-through text-sage" : ""
                   }`}
                 >
                   {item.name}

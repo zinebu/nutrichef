@@ -23,11 +23,11 @@ export const COOKING_TYPES: { value: CookingType; label: string }[] = [
 ];
 
 export const RECIPE_TAGS: { value: RecipeTag; label: string; color: string }[] = [
-  { value: "healthy", label: "Healthy", color: "bg-sage/25 text-foreground" },
+  { value: "healthy", label: "Healthy", color: "bg-sage-soft text-foreground" },
   { value: "sucre", label: "Sucré", color: "bg-accent-soft text-accent" },
   { value: "proteine", label: "Protéiné", color: "bg-neutral-500/10 text-neutral-600" },
   { value: "rapide", label: "Rapide", color: "bg-accent-soft text-accent" },
-  { value: "vegetarien", label: "Végétarien", color: "bg-sage/25 text-foreground" },
+  { value: "vegetarien", label: "Végétarien", color: "bg-sage-soft text-foreground" },
   { value: "sans_gluten", label: "Sans gluten", color: "bg-neutral-500/10 text-neutral-500" },
   { value: "leger", label: "Léger", color: "bg-accent-soft text-accent" },
   { value: "gourmand", label: "Gourmand", color: "bg-accent-soft text-accent" },

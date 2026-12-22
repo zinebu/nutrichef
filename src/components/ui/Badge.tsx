@@ -13,13 +13,14 @@ export function Badge({ children, className, onClick, active }: BadgeProps) {
     <Component
       onClick={onClick}
       className={cn(
-        "inline-flex items-center px-3 py-1 rounded-full text-xs font-medium transition-all",
+        "inline-flex items-center rounded-full transition-all",
         active && "ring-2 ring-accent ring-offset-1 ring-offset-background",
-        onClick && "min-h-11 cursor-pointer active:scale-95",
-        className
+        onClick && "min-h-11 cursor-pointer p-1 active:scale-95"
       )}
     >
-      {children}
+      <span className={cn("inline-flex h-8 items-center rounded-full px-3 text-xs font-medium", className)}>
+        {children}
+      </span>
     </Component>
   );
 }

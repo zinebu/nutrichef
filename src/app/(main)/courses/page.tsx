@@ -12,7 +12,7 @@ export default function CoursesPage() {
     <>
       <MobileHeader title="Courses" handwritten />
 
-      <main className="px-4 py-4 space-y-8 max-w-lg mx-auto">
+      <main className="px-4 py-4 space-y-6 max-w-lg mx-auto">
         <section className="animate-fade-up">
           <WeeklyPlanner
             onGenerateList={() => mealPlan && generateFromMealPlan(mealPlan)}
@@ -20,7 +20,7 @@ export default function CoursesPage() {
         </section>
 
         <section className="animate-fade-up stagger-2">
-          <h2 className="font-handwritten text-2xl text-accent mb-3">Ma liste</h2>
+          <h2 className="section-title mb-3">Ma liste</h2>
           <ShoppingListView
             items={list?.items ?? []}
             onToggle={toggleItem}

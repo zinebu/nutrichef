@@ -23,17 +23,18 @@ export function WeekStrip({ mealPlan, recipes }: WeekStripProps) {
     <section className="animate-fade-up stagger-3">
       <div className="flex items-end justify-between mb-3">
         <div>
-          <h2 className="font-handwritten text-2xl text-accent">Ma semaine</h2>
+          <h2 className="section-title">Ma semaine</h2>
           <p className="text-xs text-muted">
             {plannedCount > 0 ? `${plannedCount} repas planifié${plannedCount > 1 ? "s" : ""}` : "Aucun repas planifié"}
           </p>
         </div>
-        <Link href="/courses" className="text-xs text-accent font-medium tap-scale">
+        <Link href="/courses" className="text-sm text-accent font-medium tap-scale">
           Voir tout
         </Link>
       </div>
 
-      <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1 -mx-1 px-1 snap-x snap-mandatory">
+      <div className="edge-fade-right -mx-1">
+      <div className="flex gap-2 overflow-x-auto scrollbar-hide pb-1 px-1 snap-x snap-mandatory">
         {DAYS_OF_WEEK.map((day, index) => {
           const recipe = mainRecipeForDay(mealPlan, recipes, index);
           const dayItems = itemsForDay(mealPlan, index).filter((i) => i.recipe_id);
@@ -51,7 +52,7 @@ export function WeekStrip({ mealPlan, recipes }: WeekStripProps) {
               <div
                 className={cn(
                   "relative w-[4.5rem] h-[4.5rem] rounded-2xl overflow-hidden border transition-colors",
-                  isToday ? "border-accent shadow-md shadow-accent/20" : "border-border",
+                  isToday ? "border-sage bg-sage-soft" : "border-border",
                   !recipe && "bg-surface"
                 )}
               >
@@ -69,7 +70,7 @@ export function WeekStrip({ mealPlan, recipes }: WeekStripProps) {
               <span
                 className={cn(
                   "text-xs font-medium",
-                  isToday ? "text-accent" : "text-muted"
+                  isToday ? "text-sage" : "text-muted"
                 )}
               >
                 {day.slice(0, 3)}
@@ -81,7 +82,7 @@ export function WeekStrip({ mealPlan, recipes }: WeekStripProps) {
                     className={cn(
                       "w-1 h-1 rounded-full",
                       dayItems.some((i) => i.meal_type === slot.value)
-                        ? "bg-accent"
+                        ? "bg-sage"
                         : "bg-border"
                     )}
                   />
@@ -90,6 +91,7 @@ export function WeekStrip({ mealPlan, recipes }: WeekStripProps) {
             </Link>
           );
         })}
+      </div>
       </div>
     </section>
   );

@@ -20,8 +20,8 @@ export function Checkbox({ checked, onChange, label, className }: CheckboxProps)
         onClick={() => onChange(!checked)}
         className={cn(
           "w-11 h-11 rounded-2xl border-2 flex items-center justify-center transition-all shrink-0",
-          checked
-            ? "bg-accent border-accent"
+            checked
+            ? "bg-sage border-sage"
             : "border-border group-hover:border-accent/50"
         )}
       >
@@ -31,7 +31,7 @@ export function Checkbox({ checked, onChange, label, className }: CheckboxProps)
         <span
           className={cn(
             "text-sm transition-all",
-            checked ? "text-muted line-through" : "text-foreground"
+            checked ? "text-sage line-through" : "text-foreground"
           )}
         >
           {label}

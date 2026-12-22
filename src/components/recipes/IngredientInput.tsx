@@ -82,7 +82,7 @@ export function IngredientInput({ ingredients, onChange }: IngredientInputProps)
         return (
           <div
             key={index}
-            className="space-y-2 p-3 rounded-3xl bg-surface border border-border shadow-rose-soft"
+            className="space-y-2 p-3 rounded-2xl bg-surface border border-border shadow-rose-soft"
           >
             <div className="flex gap-2 items-start">
               <Input

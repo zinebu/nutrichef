@@ -29,7 +29,7 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
   return (
     <Card elevated className="space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="font-semibold text-lg">Analyse nutritionnelle</h3>
+        <h3 className="section-title">Analyse nutritionnelle</h3>
         {confidence && (
           <Badge className={CONFIDENCE_STYLES[confidence] ?? "bg-surface text-muted"}>
             Fiabilité {confidence}
@@ -42,7 +42,7 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
           <p className="text-sm text-muted mb-2">Aliments détectés</p>
           <div className="flex flex-wrap gap-1.5">
             {nutrition.detectedFoods.map((food) => (
-              <Badge key={food} className="bg-accent/20 text-accent">
+              <Badge key={food} className="bg-accent-soft text-foreground">
                 {food}
               </Badge>
             ))}
@@ -59,7 +59,7 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
             }`}
           >
             <p className="text-xs text-muted">{macro.label}</p>
-            <p className={`font-semibold ${macro.highlight ? "text-xl text-accent" : ""}`}>
+            <p className={`font-semibold ${macro.highlight ? "text-xl text-foreground" : ""}`}>
               {macro.value}
             </p>
           </div>
@@ -68,7 +68,7 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
 
       {nutrition.tips && (
         <div className="rounded-2xl bg-accent-soft p-3 border border-accent/20">
-          <p className="text-xs text-accent font-medium mb-1">Conseil</p>
+          <p className="text-xs text-foreground font-medium mb-1">Conseil</p>
           <p className="text-sm">{nutrition.tips}</p>
         </div>
       )}

@@ -146,7 +146,7 @@ export default function RecipeDetailPage() {
 
         {recipe.ingredients && recipe.ingredients.length > 0 && (
           <Card elevated>
-            <h3 className="font-semibold mb-3">Ingrédients</h3>
+            <h3 className="section-title mb-3">Ingrédients</h3>
             <ul className="space-y-2">
               {recipe.ingredients.map((ing, i) => (
                 <li key={i} className="flex justify-between text-sm">
