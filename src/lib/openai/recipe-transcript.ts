@@ -7,7 +7,6 @@ const CATEGORIES = [
   "dejeuner",
   "diner",
   "dessert",
-  "snack",
 ] as const satisfies readonly RecipeCategory[];
 
 const COOKING = [

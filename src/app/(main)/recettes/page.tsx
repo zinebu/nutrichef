@@ -245,7 +245,7 @@ function EmptyState({ hasRecipes }: { hasRecipes: boolean }) {
       {!hasRecipes && (
         <Link
           href="/recettes/nouvelle"
-          className="tap-scale mt-5 min-h-[52px] px-5 py-3 rounded-full bg-accent text-white text-sm font-semibold shadow-sm"
+          className="tap-scale mt-5 min-h-[52px] px-5 py-3 rounded-2xl bg-white border border-[#F3D7DD] text-foreground text-sm font-semibold"
         >
           Créer ma première recette
         </Link>

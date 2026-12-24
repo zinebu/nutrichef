@@ -20,7 +20,7 @@ export function TodaySpotlight({ recipe, slotLabel, dayCalories }: TodaySpotligh
         <div className="relative overflow-hidden rounded-3xl border border-border bg-accent-soft/60 p-5">
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-2xl bg-white/80 flex items-center justify-center shrink-0">
-              <CalendarDays className="w-7 h-7 text-sage" strokeWidth={1.5} />
+              <CalendarDays className="w-7 h-7 text-accent" strokeWidth={1.5} />
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-xs text-muted font-medium uppercase tracking-wide">
@@ -45,7 +45,7 @@ export function TodaySpotlight({ recipe, slotLabel, dayCalories }: TodaySpotligh
   return (
     <Link href={`/recettes/${recipe.id}`} className="tap-scale block animate-fade-up stagger-2">
       <div className="relative overflow-hidden rounded-3xl shadow-rose">
-        <RecipePhoto recipe={recipe} className="aspect-[16/10] w-full" sizes="400px" />
+        <RecipePhoto recipe={recipe} className="h-[190px] w-full" sizes="400px" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
         <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
           <p className="text-xs uppercase tracking-widest opacity-80">

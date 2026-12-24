@@ -1,6 +1,6 @@
 "use client";
 
-import { Coffee, Salad, Moon, CakeSlice, Cookie, Sparkles } from "lucide-react";
+import { Coffee, Salad, Moon, CakeSlice, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
 import type { RecipeCategory } from "@/types";
 
@@ -10,11 +10,10 @@ const RAIL: Array<{
   icon: typeof Coffee;
 }> = [
   { value: "", label: "Tout", icon: Sparkles },
-  { value: "petit_dejeuner", label: "Matin", icon: Coffee },
+  { value: "petit_dejeuner", label: "Petit déjeuner", icon: Coffee },
   { value: "dejeuner", label: "Déjeuner", icon: Salad },
   { value: "diner", label: "Dîner", icon: Moon },
   { value: "dessert", label: "Dessert", icon: CakeSlice },
-  { value: "snack", label: "Snack", icon: Cookie },
 ];
 
 interface CategoryRailProps {

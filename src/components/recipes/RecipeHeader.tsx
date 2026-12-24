@@ -47,13 +47,19 @@ export function RecipeHeader({
             <h1 className="page-title">Mes recettes</h1>
           </div>
           <Link href="/recettes/nouvelle">
-            <Button size="sm" className="rounded-full w-[52px] h-[52px] min-w-[52px] p-0 shadow-sm">
+            <Button size="sm" className="rounded-2xl w-[52px] h-[52px] min-w-[52px] p-0 shadow-sm">
               <Plus className="w-5 h-5" />
             </Button>
           </Link>
         </div>
 
-        <p className="text-sm text-muted mt-1">{subtitle}</p>
+        <p className="text-[13px] leading-[18px] text-muted mt-1">{subtitle}</p>
+        <Link
+          href="/recettes/snacks"
+          className="inline-block mt-1 text-[13px] leading-[18px] text-muted tap-scale"
+        >
+          Mes snacks ›
+        </Link>
 
         <div className="flex items-center gap-2 mt-4">
           <div className="relative flex-1">

@@ -59,7 +59,7 @@ export function IngredientInput({ ingredients, onChange }: IngredientInputProps)
     <div className="space-y-3">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-medium">Ingrédients</h3>
-        <Button type="button" variant="ghost" size="sm" onClick={addIngredient}>
+        <Button type="button" variant="secondary" size="sm" onClick={addIngredient}>
           <Plus className="w-4 h-4" />
           Ajouter
         </Button>

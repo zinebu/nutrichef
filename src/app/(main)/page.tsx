@@ -42,6 +42,10 @@ export default function DashboardPage() {
     [recipes]
   );
 
+  const recipeCount = recipes.filter((recipe) => recipe.category !== "snack").length;
+  const favoriteCount = cookable.filter((r) => r.is_favorite).length;
+  const shoppingLeft = (list?.items ?? []).filter((i) => !i.is_checked).length;
+
   const favorites = useMemo(
     () => cookable.filter((r) => r.is_favorite).slice(0, 8),
     [cookable]
@@ -51,9 +55,6 @@ export default function DashboardPage() {
 
   const carouselRecipes = favorites.length > 0 ? favorites : recent;
   const carouselTitle = favorites.length > 0 ? "Mes favoris" : "Récentes";
-
-  const favoriteCount = cookable.filter((r) => r.is_favorite).length;
-  const shoppingLeft = (list?.items ?? []).filter((i) => !i.is_checked).length;
 
   if (loading) {
     return (
@@ -70,7 +71,7 @@ export default function DashboardPage() {
   return (
     <main className="max-w-lg mx-auto pb-6">
       <HomeHero
-        recipeCount={cookable.length}
+        recipeCount={recipeCount}
         favoriteCount={favoriteCount}
         shoppingLeft={shoppingLeft}
       />

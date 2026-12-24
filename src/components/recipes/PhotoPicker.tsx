@@ -59,7 +59,7 @@ export function PhotoPicker({ preview, onChange }: PhotoPickerProps) {
           type="button"
           disabled={compressing}
           onClick={() => galleryRef.current?.click()}
-          className="flex-1 flex min-h-11 items-center justify-center gap-2 py-3 rounded-full bg-surface border border-border text-sm font-medium active:bg-surface-elevated transition-colors disabled:opacity-50"
+          className="flex-1 flex min-h-11 items-center justify-center gap-2 py-3 rounded-2xl bg-white border border-[#F3D7DD] text-sm font-medium text-foreground active:bg-surface-elevated transition-colors disabled:bg-[#F2F2F7] disabled:text-[#AEAEB2] disabled:border-transparent disabled:opacity-100 disabled:[&_svg]:text-[#AEAEB2]"
         >
           <ImageIcon className="w-4 h-4 text-accent" />
           Galerie
@@ -68,7 +68,7 @@ export function PhotoPicker({ preview, onChange }: PhotoPickerProps) {
           type="button"
           disabled={compressing}
           onClick={() => cameraRef.current?.click()}
-          className="flex-1 flex min-h-11 items-center justify-center gap-2 py-3 rounded-full bg-surface border border-border text-sm font-medium active:bg-surface-elevated transition-colors disabled:opacity-50"
+          className="flex-1 flex min-h-11 items-center justify-center gap-2 py-3 rounded-2xl bg-white border border-[#F3D7DD] text-sm font-medium text-foreground active:bg-surface-elevated transition-colors disabled:bg-[#F2F2F7] disabled:text-[#AEAEB2] disabled:border-transparent disabled:opacity-100 disabled:[&_svg]:text-[#AEAEB2]"
         >
           <Camera className="w-4 h-4 text-accent" />
           Caméra

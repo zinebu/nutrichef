@@ -43,7 +43,9 @@ export function MealRecipePicker({
   const list = useMemo(() => {
     const query = search.trim().toLowerCase();
     const filtered = recipes.filter(
-      (recipe) => !query || recipe.name.toLowerCase().includes(query)
+      (recipe) =>
+        recipe.category !== "snack" &&
+        (!query || recipe.name.toLowerCase().includes(query))
     );
 
     return filtered.sort((a, b) => {

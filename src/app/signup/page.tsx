@@ -82,7 +82,7 @@ export default function SignupPage() {
             Clique sur le lien, puis connecte-toi.
           </p>
           <Link href="/login">
-            <Button className="w-full rounded-full">Aller à la connexion</Button>
+            <Button className="w-full">Aller à la connexion</Button>
           </Link>
         </div>
       </div>
@@ -123,7 +123,7 @@ export default function SignupPage() {
           {error && (
             <p className="text-sm text-accent bg-accent-soft rounded-2xl px-3 py-2">{error}</p>
           )}
-          <Button type="submit" className="w-full rounded-full" disabled={loading}>
+          <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "Création..." : "S'inscrire"}
           </Button>
         </form>

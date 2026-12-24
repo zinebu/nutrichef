@@ -210,6 +210,14 @@ async function normalizeRecipeInput(input: CreateRecipeInput) {
   };
 }
 
+function normalizeSnackKinds(recipes: Recipe[]): Recipe[] {
+  return recipes.map((recipe) =>
+    recipe.category === "snack" && !recipe.snack_kind
+      ? { ...recipe, snack_kind: "homemade" }
+      : recipe
+  );
+}
+
 interface AppDataContextValue {
   recipes: Recipe[];
   recipesLoading: boolean;
@@ -235,6 +243,8 @@ interface AppDataContextValue {
   toggleItem: (itemId: string) => void;
   addItem: (name: string) => void;
   removeItem: (itemId: string) => void;
+  createPurchasedSnack: (name: string, quantity?: string) => Promise<Recipe>;
+  createManualPurchasedSnack: (name: string, calories: number) => Promise<Recipe>;
 }
 
 const AppDataContext = createContext<AppDataContextValue | null>(null);
@@ -278,7 +288,9 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const fallbackRecipes = useLocalOnly() ? DEMO_RECIPES : [];
-    const localRecipes = loadFromStorage<Recipe[]>(STORAGE_KEYS.recipes, fallbackRecipes, userId);
+    const localRecipes = normalizeSnackKinds(
+      loadFromStorage<Recipe[]>(STORAGE_KEYS.recipes, fallbackRecipes, userId)
+    );
 
     setRecipes(localRecipes.length ? localRecipes : fallbackRecipes);
     setRecipesLoading(false);
@@ -297,7 +309,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     fetch("/api/recipes")
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (data) setRecipes(data);
+        if (data) setRecipes(normalizeSnackKinds(data));
       })
       .catch(() => {});
 
@@ -341,6 +353,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       description: normalizedInput.description ?? null,
       photo_url: photo_url ?? null,
       category: normalizedInput.category,
+      snack_kind: normalizedInput.category === "snack" ? (normalizedInput.snack_kind ?? "homemade") : undefined,
       tags: normalizedInput.tags,
       cooking_type: normalizedInput.cooking_type ?? null,
       prep_time_minutes: normalizedInput.prep_time_minutes ?? null,
@@ -453,6 +466,7 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
   const filterRecipes = useCallback(
     (filters: RecipeFilters): Recipe[] =>
       recipes.filter((recipe) => {
+        if (recipe.category === "snack") return false;
         if (filters.favoritesOnly && !recipe.is_favorite) return false;
         if (filters.search) {
           const q = filters.search.toLowerCase();
@@ -593,71 +607,91 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [weekStart, updateLocalPlan]
   );
 
-  /** Snack acheté saisi au clavier : l'IA estime l'apport, puis on l'enregistre */
   const addQuickSnack = useCallback(
     async (dayOfWeek: number, name: string, quantity?: string) => {
-      const res = await fetch("/api/nutrition/quick", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, quantity }),
-      });
-      if (!res.ok) {
-        const body = await res.json().catch(() => ({}));
-        throw new Error(body.error ?? "Analyse impossible");
+      const normalizedName = normalizeIngredientName(name);
+      const existing = recipes.find((recipe) =>
+        recipe.category === "snack" &&
+        recipe.snack_kind === "purchased" &&
+        normalizeIngredientName(recipe.name).toLowerCase() === normalizedName.toLowerCase()
+      );
+      let nutrition: QuickNutrition;
+      let recipe: Recipe;
+
+      if (existing) {
+        nutrition = {
+          name: existing.name,
+          brand: "",
+          productType: "",
+          servingDescription: quantity ?? "",
+          caloriesPerServing: existing.calories_per_serving ?? 0,
+          proteinsG: existing.proteins_g ?? 0,
+          carbsG: existing.carbs_g ?? 0,
+          fatsG: existing.fats_g ?? 0,
+          sugarG: existing.sugar_g ?? 0,
+          fiberG: existing.fiber_g ?? 0,
+          tips: existing.nutrition_tips ?? "",
+        };
+        recipe = existing;
+      } else {
+        const res = await fetch("/api/nutrition/quick", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: normalizedName, quantity }),
+        });
+        if (!res.ok) {
+          const body = await res.json().catch(() => ({}));
+          throw new Error(body.error ?? "Analyse impossible");
+        }
+        nutrition = await res.json();
+        recipe = await createRecipe({
+          name: nutrition.name,
+          description: [nutrition.productType, nutrition.servingDescription].filter(Boolean).join(" · "),
+          category: "snack",
+          snack_kind: "purchased",
+          tags: [],
+          servings: 1,
+          ingredients: [{ name: nutrition.name, quantity: 1, unit: "pièce" }],
+          nutrition: {
+            detectedFoods: [nutrition.brand, nutrition.productType].filter(Boolean),
+            caloriesTotal: nutrition.caloriesPerServing,
+            caloriesPerServing: nutrition.caloriesPerServing,
+            proteinsG: nutrition.proteinsG,
+            carbsG: nutrition.carbsG,
+            fatsG: nutrition.fatsG,
+            sugarG: nutrition.sugarG,
+            fiberG: nutrition.fiberG,
+            tips: nutrition.tips ?? "",
+          },
+        });
       }
-      const nutrition: QuickNutrition = await res.json();
-
-      const input: CreateRecipeInput = {
-        name: nutrition.name,
-        description: [nutrition.productType, nutrition.servingDescription]
-          .filter(Boolean)
-          .join(" · "),
-        category: "snack",
-        tags: [],
-        servings: 1,
-        ingredients: [{ name: nutrition.name, quantity: 1, unit: "pièce" }],
-        nutrition: {
-          detectedFoods: [nutrition.brand, nutrition.productType].filter(Boolean),
-          caloriesTotal: nutrition.caloriesPerServing,
-          caloriesPerServing: nutrition.caloriesPerServing,
-          proteinsG: nutrition.proteinsG,
-          carbsG: nutrition.carbsG,
-          fatsG: nutrition.fatsG,
-          sugarG: nutrition.sugarG,
-          fiberG: nutrition.fiberG,
-          tips: nutrition.tips ?? "",
-        },
-      };
-
-      const recipe = await createRecipe(input);
       await addSnack(dayOfWeek, recipe.id);
-
-      // L'illustration arrive après coup : le snack est déjà utilisable
-      illustrateSnack(nutrition)
-        .then((photo) => {
-          if (photo) updateRecipe(recipe.id, { ...input, photo_url: photo });
-        })
-        .catch(() => {});
-
       return nutrition;
     },
-    [createRecipe, updateRecipe, addSnack]
+    [addSnack, createRecipe, recipes]
   );
 
   /** Repli sans IA : les calories lues sur l'emballage */
   const addManualSnack = useCallback(
     async (dayOfWeek: number, name: string, calories: number) => {
-      const recipe = await createRecipe({
-        name,
+      const normalizedName = normalizeIngredientName(name);
+      const existing = recipes.find((recipe) =>
+        recipe.category === "snack" &&
+        recipe.snack_kind === "purchased" &&
+        normalizeIngredientName(recipe.name).toLowerCase() === normalizedName.toLowerCase()
+      );
+      const recipe = existing ?? await createRecipe({
+        name: normalizedName,
         category: "snack",
+        snack_kind: "purchased",
         tags: [],
         servings: 1,
-        ingredients: [{ name, quantity: 1, unit: "pièce" }],
+        ingredients: [{ name: normalizedName, quantity: 1, unit: "pièce" }],
         nutrition: { caloriesTotal: calories, caloriesPerServing: calories },
       });
       await addSnack(dayOfWeek, recipe.id);
     },
-    [createRecipe, addSnack]
+    [addSnack, createRecipe, recipes]
   );
 
   const setDefaultBreakfast = useCallback(
@@ -885,6 +919,83 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
     [userId]
   );
 
+  /** Produit acheté réutilisable dans la bibliothèque Snacks */
+  const createPurchasedSnack = useCallback(
+    async (name: string, quantity?: string) => {
+      const normalizedName = normalizeIngredientName(name);
+      const existing = recipes.find((recipe) =>
+        recipe.category === "snack" &&
+        recipe.snack_kind === "purchased" &&
+        normalizeIngredientName(recipe.name).toLowerCase() === normalizedName.toLowerCase()
+      );
+      if (existing) return existing;
+
+      const res = await fetch("/api/nutrition/quick", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: normalizedName, quantity }),
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body.error ?? "Analyse impossible");
+      }
+      const nutrition: QuickNutrition = await res.json();
+
+      const input: CreateRecipeInput = {
+        name: nutrition.name,
+        description: [nutrition.productType, nutrition.servingDescription]
+          .filter(Boolean)
+          .join(" · "),
+        category: "snack",
+        snack_kind: "purchased",
+        tags: [],
+        servings: 1,
+        ingredients: [{ name: nutrition.name, quantity: 1, unit: "pièce" }],
+        nutrition: {
+          detectedFoods: [nutrition.brand, nutrition.productType].filter(Boolean),
+          caloriesTotal: nutrition.caloriesPerServing,
+          caloriesPerServing: nutrition.caloriesPerServing,
+          proteinsG: nutrition.proteinsG,
+          carbsG: nutrition.carbsG,
+          fatsG: nutrition.fatsG,
+          sugarG: nutrition.sugarG,
+          fiberG: nutrition.fiberG,
+          tips: nutrition.tips ?? "",
+        },
+      };
+
+      const recipe = await createRecipe(input);
+      void illustrateSnack(nutrition).then((photo) => {
+        if (photo) void updateRecipe(recipe.id, { ...input, photo_url: photo });
+      });
+      return recipe;
+    },
+    [createRecipe, recipes, updateRecipe]
+  );
+
+  const createManualPurchasedSnack = useCallback(
+    async (name: string, calories: number) => {
+      const normalizedName = normalizeIngredientName(name);
+      const existing = recipes.find((recipe) =>
+        recipe.category === "snack" &&
+        recipe.snack_kind === "purchased" &&
+        normalizeIngredientName(recipe.name).toLowerCase() === normalizedName.toLowerCase()
+      );
+      if (existing) return existing;
+
+      return createRecipe({
+        name: normalizedName,
+        category: "snack",
+        snack_kind: "purchased",
+        tags: [],
+        servings: 1,
+        ingredients: [{ name: normalizedName, quantity: 1, unit: "pièce" }],
+        nutrition: { caloriesTotal: calories, caloriesPerServing: calories },
+      });
+    },
+    [createRecipe, recipes]
+  );
+
   const value = useMemo(
     () => ({
       recipes,
@@ -911,6 +1022,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       toggleItem,
       addItem,
       removeItem,
+      createPurchasedSnack,
+      createManualPurchasedSnack,
     }),
     [
       recipes,
@@ -937,6 +1050,8 @@ export function AppDataProvider({ children }: { children: ReactNode }) {
       toggleItem,
       addItem,
       removeItem,
+      createPurchasedSnack,
+      createManualPurchasedSnack,
     ]
   );
 
@@ -952,7 +1067,9 @@ function useAppDataContext() {
 export function useRecipes() {
   const ctx = useAppDataContext();
   return {
-    recipes: ctx.recipes,
+    recipes: ctx.recipes.filter((recipe) => recipe.category !== "snack"),
+    allRecipes: ctx.recipes,
+    snacks: ctx.recipes.filter((recipe) => recipe.category === "snack"),
     loading: ctx.recipesLoading,
     fetchRecipes: () => {},
     createRecipe: ctx.createRecipe,
@@ -960,6 +1077,8 @@ export function useRecipes() {
     toggleFavorite: ctx.toggleFavorite,
     deleteRecipe: ctx.deleteRecipe,
     filterRecipes: ctx.filterRecipes,
+    createPurchasedSnack: ctx.createPurchasedSnack,
+    createManualPurchasedSnack: ctx.createManualPurchasedSnack,
   };
 }
 

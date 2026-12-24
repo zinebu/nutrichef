@@ -12,6 +12,7 @@ interface MobileHeaderProps {
   showBack?: boolean;
   action?: React.ReactNode;
   className?: string;
+  compactTitle?: boolean;
 }
 
 export function MobileHeader({
@@ -21,6 +22,7 @@ export function MobileHeader({
   showBack,
   action,
   className,
+  compactTitle,
 }: MobileHeaderProps) {
   const router = useRouter();
 
@@ -48,7 +50,11 @@ export function MobileHeader({
             <h1
               className={cn(
                 "truncate",
-                handwritten ? "page-title" : "page-title font-sans"
+                compactTitle
+                  ? "text-[20px] leading-[26px] font-semibold text-[#2B2320] tracking-[-0.02em]"
+                  : handwritten
+                  ? "page-title"
+                  : "page-title font-sans"
               )}
             >
               {title}

@@ -34,9 +34,9 @@ export const RecipeTile = memo(function RecipeTile({
     >
       <div
         className={cn(
-          "relative overflow-hidden",
+          "relative h-[190px] overflow-hidden",
           recipe.photo_url && "rounded-2xl border border-border bg-surface shadow-rose-soft",
-          featured ? "aspect-[16/10]" : recipe.photo_url ? "aspect-[3/4]" : "aspect-[3/2]"
+          !recipe.photo_url && "bg-gradient-to-br from-accent-soft to-background"
         )}
       >
         {recipe.photo_url ? (
@@ -60,9 +60,9 @@ export const RecipeTile = memo(function RecipeTile({
             />
           )
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-accent-soft">
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-accent-soft to-background">
             <UtensilsCrossed
-              className={cn("text-accent/70", featured ? "w-12 h-12" : "w-8 h-8")}
+              className="h-16 w-16 text-accent/70"
               strokeWidth={1.5}
             />
           </div>

@@ -2,6 +2,7 @@
 
 import { Card } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
+import { Sparkles } from "lucide-react";
 import type { NutritionData } from "@/types";
 
 interface NutritionPanelProps {
@@ -9,9 +10,9 @@ interface NutritionPanelProps {
 }
 
 const CONFIDENCE_STYLES: Record<string, string> = {
-  bonne: "bg-sage/25 text-foreground",
-  moyenne: "bg-accent-soft text-foreground",
-  faible: "bg-accent-soft text-accent",
+  bonne: "bg-sage-soft text-sage",
+  moyenne: "bg-background text-muted",
+  faible: "bg-background text-muted",
 };
 
 export function NutritionPanel({ nutrition }: NutritionPanelProps) {
@@ -28,8 +29,16 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
 
   return (
     <Card elevated className="space-y-4">
-      <div className="flex items-center justify-between gap-2">
-        <h3 className="section-title">Analyse nutritionnelle</h3>
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <span className="rubie-sparkle flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-soft">
+            <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+          </span>
+          <div>
+            <h3 className="section-title">Analyse nutritionnelle</h3>
+            <p className="text-[12px] text-[#8E8E93]">Estimé par Rubie</p>
+          </div>
+        </div>
         {confidence && (
           <Badge className={CONFIDENCE_STYLES[confidence] ?? "bg-surface text-muted"}>
             Fiabilité {confidence}
@@ -39,10 +48,10 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
 
       {nutrition.detectedFoods.length > 0 && (
         <div>
-          <p className="text-sm text-muted mb-2">Aliments détectés</p>
+          <p className="text-sm text-muted mb-2">Aliments reconnus par Rubie</p>
           <div className="flex flex-wrap gap-1.5">
             {nutrition.detectedFoods.map((food) => (
-              <Badge key={food} className="bg-accent-soft text-foreground">
+              <Badge key={food} className="bg-sage-soft text-sage">
                 {food}
               </Badge>
             ))}
@@ -54,12 +63,10 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
         {macros.map((macro) => (
           <div
             key={macro.label}
-            className={`rounded-2xl p-3 ${
-              macro.highlight ? "bg-accent-soft col-span-2" : "bg-surface"
-            }`}
+            className="rounded-2xl bg-white p-3"
           >
-            <p className="text-xs text-muted">{macro.label}</p>
-            <p className={`font-semibold ${macro.highlight ? "text-xl text-foreground" : ""}`}>
+            <p className="text-[12px] text-[#8E8E93]">{macro.label}</p>
+            <p className="text-[17px] font-bold text-foreground">
               {macro.value}
             </p>
           </div>
@@ -67,7 +74,7 @@ export function NutritionPanel({ nutrition }: NutritionPanelProps) {
       </div>
 
       {nutrition.tips && (
-        <div className="rounded-2xl bg-accent-soft p-3 border border-accent/20">
+        <div className="rounded-2xl bg-white p-3 border border-border">
           <p className="text-xs text-foreground font-medium mb-1">Conseil</p>
           <p className="text-sm">{nutrition.tips}</p>
         </div>

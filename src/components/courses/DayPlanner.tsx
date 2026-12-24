@@ -122,11 +122,11 @@ export function DayPlanner({ day }: { day: number }) {
   const snacks = snacksForDay(mealPlan, recipes, day);
   const emptySlots = emptySlotsForDay(mealPlan, recipes, day);
   const savedProducts = useMemo(
-    () => recipes.filter((r) => r.category === "snack").slice(0, 8),
+    () => recipes.filter((r) => r.category === "snack" && r.snack_kind === "purchased").slice(0, 8),
     [recipes]
   );
   const homemadeRecipes = useMemo(
-    () => recipes.filter((r) => r.category !== "snack"),
+    () => recipes.filter((r) => r.category === "snack" && (r.snack_kind ?? "homemade") === "homemade"),
     [recipes]
   );
 
@@ -259,7 +259,7 @@ export function DayPlanner({ day }: { day: number }) {
             <button
               type="button"
               onClick={() => setSnackOpen(true)}
-              className="flex min-h-11 items-center gap-1 px-3 py-1.5 rounded-full border border-border text-xs text-muted tap-scale"
+              className="flex min-h-11 items-center gap-1 px-3 py-1.5 rounded-2xl border border-[#F3D7DD] bg-white text-xs text-foreground tap-scale"
             >
               <Plus className="w-3 h-3" />
               Ajouter
@@ -271,7 +271,7 @@ export function DayPlanner({ day }: { day: number }) {
       {emptySlots.length > 0 && (
         <Button
           variant="secondary"
-          className="w-full rounded-full"
+          className="w-full rounded-2xl"
           onClick={loadSuggestions}
           disabled={suggesting}
         >
@@ -322,6 +322,7 @@ export function DayPlanner({ day }: { day: number }) {
                   <p className="text-xs text-muted line-clamp-2">{suggestion.reason}</p>
                 </div>
                 <Button
+                  variant="secondary"
                   size="sm"
                   className="shrink-0"
                   onClick={() => applySuggestion(suggestion.mealType, suggestion.recipeId)}

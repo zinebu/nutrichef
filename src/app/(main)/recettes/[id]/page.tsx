@@ -108,15 +108,18 @@ export default function RecipeDetailPage() {
 
         <div className="flex flex-wrap gap-2">
           {categoryLabel && (
-            <Badge className="bg-accent/20 text-accent">{categoryLabel}</Badge>
+            <Badge className="bg-background text-muted">{categoryLabel}</Badge>
           )}
           {cookingLabel && (
-            <Badge className="bg-surface-elevated text-foreground">{cookingLabel}</Badge>
+            <Badge className="bg-background text-muted">{cookingLabel}</Badge>
           )}
           {recipe.tags.map((tag) => {
             const info = RECIPE_TAGS.find((t) => t.value === tag);
             return (
-              <Badge key={tag} className={info?.color}>
+              <Badge
+                key={tag}
+                className={tag === "healthy" ? info?.color : "bg-background text-muted"}
+              >
                 {info?.label ?? tag}
               </Badge>
             );

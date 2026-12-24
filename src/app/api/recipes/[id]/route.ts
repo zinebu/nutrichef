@@ -66,6 +66,7 @@ export async function PATCH(
     .from("recipes")
     .update({
       ...baseRecipe,
+      snack_kind: body.category === "snack" ? (body.snack_kind ?? "homemade") : null,
       cooking_fat_type: body.cooking_fat_type,
       cooking_fat_grams: body.cooking_fat_grams,
       total_cooked_weight_g: body.total_cooked_weight_g,

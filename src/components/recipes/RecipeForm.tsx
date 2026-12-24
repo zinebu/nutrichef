@@ -59,13 +59,15 @@ interface RecipeFormProps {
   /** Recette à modifier : le formulaire repart de ses valeurs */
   initialRecipe?: Recipe | null;
   submitLabel?: string;
+  forcedCategory?: Exclude<RecipeCategory, "snack"> | "snack";
+  snackKind?: "homemade" | "purchased";
 }
 
-export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormProps) {
+export function RecipeForm({ onSubmit, initialRecipe, submitLabel, forcedCategory, snackKind }: RecipeFormProps) {
   const [name, setName] = useState(initialRecipe?.name ?? "");
   const [description, setDescription] = useState(initialRecipe?.description ?? "");
   const [category, setCategory] = useState<RecipeCategory>(
-    initialRecipe?.category ?? "dejeuner"
+    initialRecipe?.category ?? forcedCategory ?? "dejeuner"
   );
   const [tags, setTags] = useState<RecipeTag[]>(initialRecipe?.tags ?? []);
   const [cookingType, setCookingType] = useState<CookingType>(
@@ -183,7 +185,7 @@ export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormP
         name,
         description,
         photo_url: photoPreview ?? undefined,
-        category,
+        category: forcedCategory ?? category,
         tags,
         cooking_type: cookingType,
         prep_time_minutes: prepTime,
@@ -196,6 +198,7 @@ export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormP
           : undefined,
         total_cooked_weight_g: cookedWeight > 0 ? cookedWeight : undefined,
         extras: extras.trim() || undefined,
+        snack_kind: forcedCategory === "snack" ? (snackKind ?? "homemade") : undefined,
       });
     } finally {
       setSubmitting(false);
@@ -221,21 +224,23 @@ export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormP
         />
       </div>
 
-      <div>
-        <p className="text-sm font-medium text-muted mb-2">Catégorie</p>
-        <div className="flex flex-wrap gap-2">
-          {RECIPE_CATEGORIES.map((cat) => (
-            <Badge
-              key={cat.value}
-              onClick={() => setCategory(cat.value)}
-              active={category === cat.value}
-              className="bg-surface-elevated text-foreground border border-border/50"
-            >
-              {cat.label}
-            </Badge>
-          ))}
+      {forcedCategory !== "snack" && (
+        <div>
+          <p className="text-sm font-medium text-muted mb-2">Catégorie</p>
+          <div className="flex flex-wrap gap-2">
+            {RECIPE_CATEGORIES.map((cat) => (
+              <Badge
+                key={cat.value}
+                onClick={() => setCategory(cat.value)}
+                active={category === cat.value}
+                className="bg-surface-elevated text-foreground border border-border/50"
+              >
+                {cat.label}
+              </Badge>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       <div>
         <p className="text-sm font-medium text-muted mb-2">Tags</p>
@@ -245,7 +250,7 @@ export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormP
               key={tag.value}
               onClick={() => toggleTag(tag.value)}
               active={tags.includes(tag.value)}
-              className={tag.color}
+              className={tags.includes(tag.value) ? tag.color : "bg-background text-muted"}
             >
               {tag.label}
             </Badge>
@@ -359,36 +364,38 @@ export function RecipeForm({ onSubmit, initialRecipe, submitLabel }: RecipeFormP
         </div>
       </Card>
 
-      <Card className="space-y-3 bg-accent-soft/35 border-accent/20">
-        <div className="flex items-center justify-between">
-          <h3 className="font-medium flex items-center gap-2">
-            <Sparkles className="w-5 h-5 text-accent" />
-            Analyse IA
-          </h3>
+      <Card className="space-y-3">
+        <div className="space-y-3">
+          <h3 className="font-medium">Analyse nutritionnelle</h3>
           <Button
             type="button"
-            variant="secondary"
             size="sm"
+            className="w-full"
             onClick={analyzeNutrition}
             disabled={analyzing || (!photoPreview && ingredients.length === 0)}
           >
             {analyzing ? (
               <Loader2 className="w-4 h-4 animate-spin" />
             ) : (
-              "Analyser"
+              <>
+                <span className="rubie-sparkle flex h-6 w-6 items-center justify-center rounded-full bg-accent-soft">
+                  <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                </span>
+                Analyser avec Rubie
+              </>
             )}
           </Button>
         </div>
         <p className="text-xs text-muted">
           {initialRecipe
             ? "Relance l'analyse si tu as changé les ingrédients, les quantités ou le nombre de portions."
-            : "Ajoutez une photo et/ou des ingrédients, puis lancez l'analyse nutritionnelle OpenAI."}
+            : "Ajoutez une photo et/ou des ingrédients, puis lancez l'analyse nutritionnelle avec Rubie."}
         </p>
       </Card>
 
       {nutrition && <NutritionPanel nutrition={nutrition} />}
 
-      <Button type="submit" className="w-full" size="lg" disabled={submitting}>
+      <Button type="submit" variant="secondary" className="w-full" size="lg" disabled={submitting}>
         {submitting ? (
           <Loader2 className="w-5 h-5 animate-spin" />
         ) : (

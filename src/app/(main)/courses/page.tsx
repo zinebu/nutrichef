@@ -12,7 +12,7 @@ export default function CoursesPage() {
     <>
       <MobileHeader title="Courses" handwritten />
 
-      <main className="px-4 py-4 space-y-6 max-w-lg mx-auto">
+      <main className="px-4 pt-8 pb-4 space-y-6 max-w-lg mx-auto">
         <section className="animate-fade-up">
           <WeeklyPlanner
             onGenerateList={() => mealPlan && generateFromMealPlan(mealPlan)}

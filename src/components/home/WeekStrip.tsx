@@ -52,7 +52,7 @@ export function WeekStrip({ mealPlan, recipes }: WeekStripProps) {
               <div
                 className={cn(
                   "relative w-[4.5rem] h-[4.5rem] rounded-2xl overflow-hidden border transition-colors",
-                  isToday ? "border-sage bg-sage-soft" : "border-border",
+                  isToday ? "border-accent/20 bg-accent-soft" : "border-border",
                   !recipe && "bg-surface"
                 )}
               >
@@ -70,7 +70,7 @@ export function WeekStrip({ mealPlan, recipes }: WeekStripProps) {
               <span
                 className={cn(
                   "text-xs font-medium",
-                  isToday ? "text-sage" : "text-muted"
+                  isToday ? "text-accent" : "text-muted"
                 )}
               >
                 {day.slice(0, 3)}

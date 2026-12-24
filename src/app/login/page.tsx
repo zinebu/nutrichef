@@ -77,7 +77,7 @@ export default function LoginPage() {
             required
           />
           {error && <p className="text-sm text-accent">{error}</p>}
-          <Button type="submit" className="w-full rounded-full" disabled={loading}>
+          <Button type="submit" className="w-full" disabled={loading}>
             {loading ? "..." : "Connexion"}
           </Button>
         </form>

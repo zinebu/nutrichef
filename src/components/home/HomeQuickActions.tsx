@@ -8,26 +8,32 @@ export function HomeQuickActions() {
     <section className="grid grid-cols-2 gap-3 animate-fade-up stagger-4">
       <Link
         href="/recettes/nouvelle"
-        className="tap-scale col-span-2 relative overflow-hidden rounded-3xl bg-accent p-5 text-white shadow-rose-soft"
+        className="tap-scale col-span-2 flex min-h-11 items-center gap-3 relative overflow-hidden rounded-3xl bg-accent-soft p-4 shadow-rose-soft"
       >
-        <div className="absolute -right-4 -top-4 w-24 h-24 rounded-full bg-white/10" aria-hidden />
-        <div className="absolute right-8 bottom-0 w-16 h-16 rounded-full bg-white/5" aria-hidden />
-        <Sparkles className="w-5 h-5 opacity-80 mb-2" />
-        <p className="text-xl font-bold leading-tight">Nouvelle recette</p>
-        <p className="text-sm opacity-80 mt-1">Photo + analyse nutrition IA</p>
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white text-accent">
+          <Sparkles className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <span className="min-w-0">
+          <span className="block text-[22px] font-bold leading-tight text-foreground">
+            Nouvelle recette
+          </span>
+          <span className="mt-1 block text-[13px] leading-snug text-muted">
+            Photo, dictée ou texte — Rubie structure et analyse
+          </span>
+        </span>
       </Link>
 
       <Link
         href="/courses"
-        className="tap-scale flex min-h-11 flex-col gap-2 p-4 rounded-2xl bg-surface border border-border shadow-rose-soft"
+        className="tap-scale flex min-h-11 flex-col gap-2 p-4 rounded-2xl bg-white border border-[#F3D7DD] shadow-rose-soft"
       >
-        <ShoppingCart className="w-5 h-5 text-sage" />
+        <ShoppingCart className="w-5 h-5 text-muted" />
         <span className="text-sm font-medium">Courses</span>
       </Link>
 
       <Link
         href="/recettes"
-        className="tap-scale flex min-h-11 flex-col gap-2 p-4 rounded-2xl bg-surface border border-border shadow-rose-soft"
+        className="tap-scale flex min-h-11 flex-col gap-2 p-4 rounded-2xl bg-white border border-[#F3D7DD] shadow-rose-soft"
       >
         <PenLine className="w-5 h-5 text-muted" />
         <span className="text-sm font-medium">Mes recettes</span>

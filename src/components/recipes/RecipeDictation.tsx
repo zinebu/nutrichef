@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Mic, Square } from "lucide-react";
+import { Loader2, Mic, Sparkles, Square } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
 import type { OrganizedRecipe } from "@/types";
@@ -161,8 +161,7 @@ export function RecipeDictation({ onApply }: RecipeDictationProps) {
             Dicter la recette
           </h3>
           <p className="text-xs text-muted mt-1">
-            Explique-la comme elle vient, à voix haute ou au clavier. L&apos;IA range le nom,
-            les étapes, les ingrédients et les quantités.
+            Colle ou dicte · Rubie structure · Analyse nutrition
           </p>
         </div>
         {supported === true && (
@@ -218,6 +217,7 @@ export function RecipeDictation({ onApply }: RecipeDictationProps) {
 
       <Button
         type="button"
+        variant="secondary"
         className="w-full"
         onClick={organize}
         disabled={organizing || transcript.trim().length < 8}
@@ -228,7 +228,12 @@ export function RecipeDictation({ onApply }: RecipeDictationProps) {
             Mise en ordre...
           </>
         ) : (
-          "Mettre en ordre"
+          <>
+            <span className="rubie-sparkle flex h-6 w-6 items-center justify-center rounded-full bg-accent-soft">
+              <Sparkles className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            </span>
+            Mettre en ordre avec Rubie
+          </>
         )}
       </Button>
     </Card>

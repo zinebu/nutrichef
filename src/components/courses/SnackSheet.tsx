@@ -149,7 +149,7 @@ export function SnackSheet({
                 <span className="flex-1">
                   <span className="block font-medium">Recette maison</span>
                   <span className="block text-xs text-muted mt-0.5">
-                    Une de tes recettes, avec ses calories déjà calculées
+                    Un snack maison enregistré, avec ses calories déjà calculées
                   </span>
                 </span>
               </button>
@@ -180,7 +180,7 @@ export function SnackSheet({
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Chercher dans mes recettes..."
+                  placeholder="Chercher un snack maison..."
                   className="w-full h-11 pl-10 pr-3 rounded-full bg-surface border border-border text-sm focus:outline-none focus:ring-2 focus:ring-accent/40"
                   autoFocus
                 />
@@ -188,12 +188,15 @@ export function SnackSheet({
 
               {filteredRecipes.length === 0 ? (
                 <div className="text-center py-8 space-y-3">
-                  <p className="text-sm text-muted">Aucune recette maison trouvée.</p>
-                  <Link href="/recettes/nouvelle" onClick={onClose}>
+                  <p className="text-sm text-muted">Aucun snack maison trouvé.</p>
+                  <Link href="/recettes/nouvelle?snack=1" onClick={onClose}>
                     <Button variant="secondary" size="sm">
                       <Plus className="w-4 h-4" />
-                      Créer une recette
+                      Nouveau snack
                     </Button>
+                  </Link>
+                  <Link href="/recettes" onClick={onClose} className="block text-center text-[13px] text-muted py-2">
+                    Voir toutes mes recettes
                   </Link>
                 </div>
               ) : (

@@ -69,6 +69,7 @@ export async function POST(request: Request) {
       cooking_fat_grams: body.cooking_fat_grams,
       total_cooked_weight_g: body.total_cooked_weight_g,
       extras: body.extras,
+      snack_kind: body.category === "snack" ? (body.snack_kind ?? "homemade") : null,
     })
     .select()
     .single();

@@ -1,3 +1,5 @@
+export type SnackKind = "homemade" | "purchased";
+
 export type RecipeCategory =
   | "petit_dejeuner"
   | "dejeuner"
@@ -86,6 +88,8 @@ export interface Recipe {
   extras?: string | null;
   created_at: string;
   updated_at: string;
+  /** Type de snack, le cas échéant */
+  snack_kind?: SnackKind;
 }
 
 /** Créneaux fixes d'une journée, plus les snacks facultatifs */
@@ -195,4 +199,5 @@ export interface CreateRecipeInput {
   cooking_fat_grams?: number;
   total_cooked_weight_g?: number;
   extras?: string;
+  snack_kind?: SnackKind;
 }

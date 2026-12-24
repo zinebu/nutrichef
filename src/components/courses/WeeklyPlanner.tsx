@@ -64,7 +64,7 @@ export function WeeklyPlanner({ onGenerateList }: { onGenerateList: () => void }
               <span
                 className={cn(
                   "text-xs uppercase tracking-wide",
-                  isToday ? "text-sage" : "opacity-0"
+                  isToday ? "text-accent" : "opacity-0"
                 )}
               >
                 Auj.
@@ -96,7 +96,7 @@ export function WeeklyPlanner({ onGenerateList }: { onGenerateList: () => void }
       <DayPlanner key={selectedDay} day={selectedDay} />
 
       {hasSelections && (
-        <Button className="w-full rounded-full" onClick={onGenerateList}>
+        <Button className="w-full rounded-2xl" onClick={onGenerateList}>
           <span className="flex items-center gap-2">
             <ShoppingCart className="w-4 h-4" />
             Générer la liste de courses
@@ -145,7 +145,7 @@ export function ShoppingListView({
   if (items.length === 0) {
     return (
       <Card className="text-center py-8">
-        <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-sage-soft text-sage">
+        <span className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full bg-surface-elevated text-muted">
           <ShoppingCart className="h-5 w-5" aria-hidden="true" />
         </span>
         <p className="text-muted text-sm">

@@ -8,15 +8,14 @@ export function describeOpenAIError(error: unknown, fallback: string) {
 
   if (status === 401) {
     return {
-      error:
-        "Clé OpenAI invalide. Remplace la valeur d'OPENAI_API_KEY par une vraie clé depuis platform.openai.com.",
+      error: "Connexion requise pour analyser.",
       status: 401,
     };
   }
 
   if (status === 429) {
     return {
-      error: "Quota OpenAI atteint. Vérifie le crédit de ton compte OpenAI.",
+      error: "Rubie ne peut pas analyser pour le moment. Réessaie dans un instant.",
       status: 429,
     };
   }
@@ -24,5 +23,4 @@ export function describeOpenAIError(error: unknown, fallback: string) {
   return { error: fallback, status: 500 };
 }
 
-export const MISSING_KEY_MESSAGE =
-  "Clé OpenAI non configurée. Ajoute une vraie clé OPENAI_API_KEY (locale et sur Vercel).";
+export const MISSING_KEY_MESSAGE = "Connexion requise pour analyser.";
